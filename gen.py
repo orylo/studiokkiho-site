@@ -12,102 +12,125 @@ def page(path, title, desc, body, extra=''):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://studiokkiho.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#181818">
+<meta name="theme-color" content="#FBF6F0">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">{extra}
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
-<header class="top">
+<header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO"></a>
   <nav aria-label="주 메뉴"><a href="/#game">게임</a><a href="/#contact">문의</a></nav>
-</header>
+</div></header>
 <main id="main">
 {body}
 </main>
-<footer>
-  <p>© 2026 STUDIO KKIHO</p>
-  <a href="/privacy/">개인정보처리방침</a>
-</footer>
+<footer><div class="wrap">
+  <p><strong>STUDIO KKIHO 스튜디오 끼호</strong><br>디자이너 혼자 꾸리는 게임 스튜디오입니다.</p>
+  <p><a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a> · <a href="/privacy/">개인정보처리방침</a><br>© 2026 STUDIO KKIHO</p>
+</div></footer>
 </body>
 </html>
 '''
     open(path, 'w').write(html)
 
 chars = [
- ('서한결', '국어국문학과 동기 · 소꿉친구', '말수가 적고 무던합니다.'),
- ('김철수', '경영학과 선배', '어디까지가 농담인지 알기 어렵습니다.'),
- ('최류진', '물리학과 선배', '무엇이든 관찰하고 측정합니다.'),
- ('박도진', '같은 과 동기 · 라이벌', '나에게만은 지기 싫어합니다.'),
- ('김연우', '현대미술과 후배', '다정하고 답장이 유난히 빠릅니다.'),
- ('강해솔', '체육교육과 후배', '좋아하는 마음을 숨기지 못합니다.'),
+ ('hg', '서한결', '국어국문학과 동기 · 소꿉친구', '같이 가자. 어차피 같은 방향이잖아.'),
+ ('cs', '김철수', '경영학과 선배', '잘 나왔네. 신입 표정이 제일 솔직하거든.'),
+ ('rj', '최류진', '물리학과 선배', '심박 142. 안정 시의 두 배. ……원인 불명.'),
+ ('dj', '박도진', '같은 과 동기 · 라이벌', '1점 차더라? 아깝겠다, 2등.'),
+ ('yw', '김연우', '현대미술과 후배', '답장은 천천히 해도 돼요. 저는 빨리 하겠지만.'),
+ ('hs', '강해솔', '체육교육과 후배', '우와~! 선배, 그거 받았어요?!'),
 ]
-cards = '\n'.join(f'      <li class="card"><h3>{n}</h3><p class="sub">{r}</p><p>{d}</p></li>' for n, r, d in chars)
+cards = '\n'.join(f'    <li class="char {c}"><img src="/img/char-{c}.webp" alt="{n}" loading="lazy"><div class="say"><p class="quote">{q}</p><h3>{n}</h3><p class="role">{r}</p></div></li>' for c, n, r, q in chars)
 
-def link(name, note, url=None):
+shots = [
+ ('scr-plan', 1200, 570, '일주일 계획을 직접 짭니다'),
+ ('scr-map', 1200, 675, '주말에는 사람을 만나러 갑니다'),
+ ('scr-toast', 790, 380, '선택이 리드를 바꿉니다'),
+ ('scr-report', 1160, 695, '한 주가 끝나면 성과를 확인합니다'),
+]
+figs = '\n'.join(f'    <figure><img src="/img/{f}.webp" width="{w}" height="{h}" alt="게임 화면: {c}" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, w, h, c in shots)
+
+def link(cls, name, note, url=None):
+    inner = f'<span class="name">{name}</span><span class="note">{note}</span>'
     if url:
-        return f'      <li><a class="row" href="{url}" rel="noopener"><span class="name">{name}</span><span class="note">{note}</span></a></li>'
-    return f'      <li><div class="row off"><span class="name">{name}</span><span class="note">{note}</span></div></li>'
+        return f'      <li><a class="chan {cls}" href="{url}" rel="noopener">{inner}</a></li>'
+    return f'      <li><div class="chan off">{inner}</div></li>'
 
 links = '\n'.join([
- link('텀블벅', '2026년 12월 31일 낮 12시부터 2027년 3월 1일까지 펀딩', 'https://tumblbug.com/majorinlove'),
- link('스팀', '상점 페이지 · 로그인과 성인 확인이 필요할 수 있습니다', 'https://store.steampowered.com/app/5624950/'),
- link('스토브', '상점 페이지 준비 중'),
- link('유튜브', '소개 영상', 'https://www.youtube.com/@major_in_love'),
- link('X', '@major_in_love', 'https://x.com/major_in_love'),
- link('인스타그램', '@major.in.love', 'https://www.instagram.com/major.in.love/'),
- link('틱톡', '@major_in_love', 'https://www.tiktok.com/@major_in_love'),
+ link('tb', '텀블벅', '12월 31일 펀딩 시작', 'https://tumblbug.com/majorinlove'),
+ link('st', '스팀', '성인 확인 필요', 'https://store.steampowered.com/app/5624950/'),
+ link('', '스토브', '상점 페이지 준비 중'),
+ link('yt', '유튜브', '소개 영상', 'https://www.youtube.com/@major_in_love'),
+ link('', 'X', '@major_in_love', 'https://x.com/major_in_love'),
+ link('', '인스타그램', '@major.in.love', 'https://www.instagram.com/major.in.love/'),
+ link('', '틱톡', '@major_in_love', 'https://www.tiktok.com/@major_in_love'),
 ])
 
 page('index.html', 'STUDIO KKIHO · 스튜디오 끼호',
- '1인 개발 스튜디오 STUDIO KKIHO. 첫 게임 『전공은 연애: Who\'s the TOP?』를 만들고 있습니다.', f'''
+ '1인 개발 스튜디오 STUDIO KKIHO. 첫 게임 『전공은 연애: Who\'s the TOP?』를 만들고 있습니다.', f"""
 <section class="hero">
-  <h1>스튜디오 끼호</h1>
-  <p class="lead">디자이너 혼자 꾸리는 게임 스튜디오입니다.<br>첫 게임 『전공은 연애: Who's the TOP?』를 만들고 있습니다.</p>
-  <div class="actions">
-    <a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">텀블벅에서 보기</a>
-    <a class="btn" href="https://store.steampowered.com/app/5624950/" rel="noopener">스팀에서 보기</a>
-  </div>
-  <p class="meta">PC · 2027년 5월 출시 예정 · 성인 대상 게임</p>
   <picture>
-    <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="(max-width: 1044px) 100vw, 980px" width="1960" height="919" alt="벚꽃이 핀 캠퍼스에 나란히 선 일곱 명의 남자">
+    <source media="(max-width: 640px)" srcset="/img/group-square.webp">
+    <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="벚꽃이 핀 캠퍼스에 나란히 선 일곱 명의 남자">
   </picture>
+  <div class="wrap">
+    <p class="logo"><img src="/img/title-logo.png" width="900" height="234" alt="전공은 연애: Who's the TOP?"></p>
+    <h1>누가 공이고 누가 수일까요?</h1>
+    <p class="lead">대학 4년을 어떻게 보냈는지가 누가 리드할지를 가릅니다. <br>나를 키우면서 여섯 남자와 연애하는 BL 육성 연애 시뮬레이션.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">텀블벅에서 보기</a>
+      <a class="btn" href="https://store.steampowered.com/app/5624950/" rel="noopener">스팀에서 보기</a>
+    </div>
+    <p class="meta">PC · 2027년 5월 출시 예정 · 성인 대상 게임</p>
+  </div>
 </section>
 
-<section id="game" class="game">
-  <h2 class="logo"><img src="/img/title-logo.png" width="900" height="234" alt="전공은 연애: Who's the TOP?"></h2>
-  <p class="intro">대학 4년, 80주 동안 주인공을 키우면서 여섯 남자와 가까워지는 BL 육성 연애 시뮬레이션입니다. 평일에는 수업을 듣고 근무를 하고, 주말에는 사람을 만나러 갑니다. 공과 수는 정해져 있지 않고, 선택과 옷차림에 따라 누가 리드할지 달라집니다.</p>
-  <p class="warn">남성 간의 연애를 다루며 성적인 장면이 있는 게임입니다. 등장인물은 모두 성인입니다.</p>
-  <ul class="cards">
+<section id="game" class="wrap block">
+  <h2>여섯 남자</h2>
+  <ul class="chars">
 {cards}
   </ul>
+</section>
+
+<section class="band">
+  <div class="wrap block">
+    <h2>80주의 대학 생활</h2>
+    <div class="shots">
+{figs}
+    </div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>게임 소식</h2>
+  <ul class="chans">
+{links}
+  </ul>
   <dl class="facts">
+    <div><dt>개발</dt><dd>STUDIO KKIHO (1인 개발)</dd></div>
     <div><dt>플랫폼</dt><dd>PC · 스팀과 스토브</dd></div>
     <div><dt>출시</dt><dd>2027년 5월 예정</dd></div>
     <div><dt>등급</dt><dd>청소년이용불가와 15세 이용가, 두 가지로 낼 예정</dd></div>
     <div><dt>언어</dt><dd>한국어, 영어, 일본어, 중국어 간체와 번체, 프랑스어, 스페인어</dd></div>
   </dl>
-  <p class="ai">그림, 음악, 효과음, 대본, 번역, 프로그래밍에 생성형 AI를 사용했고, 기획과 선별, 보정, 디자인, 연출은 제작자가 했습니다. 게임 실행 중에 AI가 만드는 내용은 없습니다.</p>
+  <p class="small">남성 간의 연애를 다루며 성적인 장면이 있는 게임입니다. 등장인물은 모두 성인입니다.</p>
+  <p class="small">그림, 음악, 효과음, 대본, 번역, 프로그래밍에 생성형 AI를 사용했고, 기획과 선별, 보정, 디자인, 연출은 제작자가 했습니다. 게임 실행 중에 AI가 만드는 내용은 없습니다.</p>
 </section>
 
-<section class="links">
-  <h2>게임 소식</h2>
-  <ul>
-{links}
-  </ul>
-</section>
-
-<section id="contact" class="contact card">
+<section id="contact" class="wrap contact">
+  <img src="/img/koogi.webp" width="120" height="195" alt="토끼 인형 꾸기" loading="lazy">
   <h2>문의</h2>
   <p>게임, 취재, 협업 문의는 메일로 보내 주세요.</p>
   <a class="btn primary" href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a>
 </section>
-''')
+""")
 
 page('privacy/index.html', '개인정보처리방침 · STUDIO KKIHO',
  'STUDIO KKIHO 홈페이지와 게임의 개인정보처리방침', '''
-<article class="doc">
+<article class="wrap doc">
   <h1>개인정보처리방침</h1>
   <p class="sub">STUDIO KKIHO · 시행일 2026년 12월 24일</p>
   <p>STUDIO KKIHO의 홈페이지(studiokkiho.com)와 STUDIO KKIHO가 만든 게임(체험판 포함)에 적용합니다.</p>
@@ -126,7 +149,7 @@ page('privacy/index.html', '개인정보처리방침 · STUDIO KKIHO',
 ''')
 
 page('404.html', '찾는 페이지가 없습니다 · STUDIO KKIHO', '찾는 페이지가 없습니다.', '''
-<section class="hero">
+<section class="wrap doc">
   <h1>찾는 페이지가 없습니다</h1>
   <p class="lead">주소가 바뀌었거나 잘못 입력된 것 같습니다.</p>
   <div class="actions"><a class="btn primary" href="/">처음으로 가기</a></div>
