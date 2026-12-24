@@ -117,8 +117,7 @@ page('privacy/index.html', '개인정보처리방침 · STUDIO KKIHO',
   <p>메일을 보내시면 보낸 주소와 내용을 받습니다. 답장과 문의 처리에만 쓰고, 처리에 필요한 동안만 보관합니다. 지워 달라고 하시면 지웁니다. 메일은 Google의 Gmail에 보관됩니다.</p>
   <h2>게임</h2>
   <p>게임에는 회원가입이 없습니다. 게임에서 정한 이름, 게임 속 메신저에 쓴 글, 저장 파일은 쓰시는 컴퓨터에만 남고 STUDIO KKIHO로 보내지 않습니다.</p>
-  <p>체험판처럼 업데이트 확인 기능이 있는 파일은 새 파일이 있는지 보려고 Google 드라이브에 접속합니다. 이때 IP 주소 같은 접속 정보가 Google에 전달됩니다.</p>
-  <p>테스트 참가처럼 게임 기록이나 의견을 받는 경우에는 그때 따로 알리고 동의를 받습니다.</p>
+  <p>공개 체험판과 상점에서 받는 게임은 STUDIO KKIHO로 아무것도 보내지 않습니다. 참여 코드를 받아 하는 비공개 테스트 파일은 게임 기록과 의견을 보내고, 업데이트를 확인하려고 Google 드라이브에 접속합니다. 테스트 참가자에게는 그때 따로 알리고 동의를 받습니다.</p>
   <h2>상점과 펀딩</h2>
   <p>스팀, 스토브, 텀블벅 같은 곳에서 계정을 만들거나 결제할 때의 정보는 각 서비스의 방침에 따라 처리됩니다.</p>
   <h2>문의와 요청</h2>
@@ -133,3 +132,11 @@ page('404.html', '찾는 페이지가 없습니다 · STUDIO KKIHO', '찾는 페
   <div class="actions"><a class="btn primary" href="/">처음으로 가기</a></div>
 </section>
 ''', '\n<meta name="robots" content="noindex">')
+
+# 글꼴: 세 페이지에 나오는 글자만 다시 잘라 담는다
+import os, subprocess
+text = ''.join(open(p).read() for p in ('index.html', 'privacy/index.html', '404.html'))
+for w, f in (('400', 'Regular'), ('600', 'SemiBold')):
+    subprocess.run([os.path.expanduser('~/Library/Python/3.9/bin/pyftsubset'),
+        os.path.expanduser(f'~/Library/Fonts/Pretendard-{f}.otf'), '--text=' + text,
+        '--unicodes=U+0020-007E', '--flavor=woff2', f'--output-file=fonts/pretendard-{w}.woff2'], check=True)
