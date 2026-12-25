@@ -74,8 +74,10 @@ def page(code, sub, title, desc, body, current='', head=''):
 </main>
 <footer id="contact"><div class="wrap">
   {KK}
-  <p>{t['studio_line']}</p>
-  <p>{t['contact']} <a href="mailto:{MAIL}">{MAIL}</a><br><a href="{base}privacy/">{t['privacy']}</a> · © 2026 STUDIO KKIHO</p>
+  <p class="line">{t['studio_line']}</p>
+  <ul class="follow">{''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SNS)}</ul>
+  <a class="mail" href="mailto:{MAIL}" aria-label="{t['contact']} {MAIL}">{MAIL}</a>
+  <p class="legal">© 2026 STUDIO KKIHO<span></span><a href="{base}privacy/">{t['privacy']}</a></p>
 </div></footer>
 </body>
 </html>
@@ -223,7 +225,6 @@ def build(code):
     <div class="side" data-up>
       <h2>{t['info_h']}</h2>
       <div class="actions">{cta}</div>
-      <div class="actions sns">{''.join(out(u, n) for n, u in SNS)}</div>
     </div>
     <div data-up>
       {dl(t['info'])}
