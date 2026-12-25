@@ -90,6 +90,18 @@ def dl(rows):
     return '<dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in rows) + '</dl>'
 
 
+WALL = (('a', 'b', 'c', 'd'), ('e', 'f', 'g', 'h'), ('i', 'j', 'k', 'l'))
+
+
+def wall():
+    from PIL import Image
+    def card(n):
+        w, h = Image.open(f'img/wall/{n}.webp').size
+        return f'<img src="/img/wall/{n}.webp" width="{w}" height="{h}" alt="">'
+    cols = ''.join('<div class="col"><div>' + ''.join(card(n) for n in col) * 2 + '</div></div>' for col in WALL)
+    return f'<div class="wall" aria-hidden="true"><div class="tilt">{cols}</div></div>'
+
+
 def build(code):
     t = S[code]
     base = '/' + t['path']
@@ -97,11 +109,14 @@ def build(code):
     faces = ''.join(f'<li class="{c}"><img src="/img/face-{c}.webp" width="168" height="168" alt="{n}" loading="lazy"></li>'
                     for c, (n, r, q) in zip(CHARS, t['cast']))
     page(code, '', t['home_title'], t['home_desc'].format(game=game), f'''
-<section class="home-hero">
-  <img class="art" src="/img/home-1960.webp" width="1960" height="1103" alt="{t['home_alt']}">
+<section class="hero">
+  {wall()}
   <div class="wrap">
-    <h1>{t['home_h1']}</h1>
-    <p class="lead">{t['home_lead']}</p>
+    <div class="say">
+      <h1>{t['home_h1']}</h1>
+      <p class="lead">{t['home_lead']}</p>
+      <div class="actions"><a class="btn primary" href="{base}major-in-love/">{t['see_game']}</a></div>
+    </div>
   </div>
 </section>
 <section class="wrap block made">
@@ -127,7 +142,9 @@ def build(code):
           <h3>{n}</h3>
           <p class="quote">{q}</p>
         </div>
+        <img class="snap s1" src="/img/wall/{c}-1.webp" width="400" height="600" alt="" loading="lazy">
         <img class="body" src="/img/full-{c}.webp" width="800" height="1200" alt="{n}" loading="lazy">
+        <img class="snap s2" src="/img/wall/{c}-2.webp" width="400" height="600" alt="" loading="lazy">
       </div>
     </article>''' for c, (n, r, q) in zip(CHARS, t['cast']))
     tabs = ''.join(
@@ -138,23 +155,17 @@ def build(code):
     steam = f'{STEAM}?l={t["steam"]}'
     cta = out(TUMBLBUG, t['tumblbug'], 'primary') + out(steam, t['steam_btn'])
     page(code, 'major-in-love/', f'{game} · STUDIO KKIHO', t['genre_line'], f'''
-<section class="game-hero">
-  <div class="stage">
-    <picture>
-      <source media="(max-width: 640px)" srcset="/img/group-square.webp">
-      <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="{t['group_alt']}">
-    </picture>
-    </div>
-  <div class="wrap sheet">
-    <p class="bigl">{logo(code, t)}</p>
-    <div class="pitch">
+<section class="hero">
+  {wall()}
+  <div class="wrap">
+    <div class="say">
+      <p class="bigl">{logo(code, t)}</p>
       <h1>{t['h1']}</h1>
       <div class="actions">{cta}</div>
       <p class="meta">{t['meta']}</p>
     </div>
   </div>
 </section>
-
 
 <section class="wrap statement">
   <p class="words">{t['lead'].replace('<br>', '')}</p>

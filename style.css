@@ -62,12 +62,25 @@ a.btn.primary:hover{background:#9F2F56;border-color:#9F2F56}
 .meta,.small,.sub{font-size:14px;line-height:24px;color:var(--soft)}
 .block{padding-top:128px;padding-bottom:128px}
 
-/* 스튜디오 홈 */
-.home-hero{position:relative;height:calc(100vh - 64px);min-height:560px;max-height:960px;overflow:hidden}
-.home-hero>.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.home-hero .wrap{position:relative;text-align:center;padding-top:64px;text-shadow:0 0 8px #FFF,0 0 24px #FFF,0 0 48px #FFF}
-.home-hero h1{font-size:60px;line-height:1.2;letter-spacing:.04em}
-.home-hero .lead{margin-top:8px;font-size:18px;line-height:28px}
+/* 첫 화면: 왼쪽 글, 오른쪽에 기울어져 흐르는 카드 */
+.hero{position:relative;height:calc(100vh - 64px);min-height:600px;max-height:920px;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;align-items:center;pointer-events:none}
+.say{width:42%;pointer-events:auto}
+.say .actions{justify-content:flex-start;margin-top:32px}
+.bigl .logo{width:100%;max-width:440px}
+.say h1{font-size:36px;line-height:52px;margin-top:40px}
+.say .bigl+h1{text-wrap:balance}
+.say>h1:first-child{font-size:60px;line-height:72px;margin-top:0}
+.say .lead{font-size:20px;line-height:36px;margin-top:16px;color:var(--soft)}
+.say .meta{margin-top:16px}
+.wall{position:absolute;left:54%;right:0;top:0;bottom:0}
+.tilt{position:absolute;left:0;top:-240px;width:1120px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;transform:perspective(2400px) rotateX(8deg) rotateY(-14deg) rotateZ(-8deg)}
+.col>div{display:flex;flex-direction:column;animation:drift 80s linear infinite}
+.col:nth-child(2)>div{animation-duration:100s;animation-direction:reverse}
+.col:nth-child(3)>div{animation-duration:90s}
+.col img{width:100%;border-radius:24px;margin-bottom:24px;box-shadow:0 24px 48px rgba(120,70,90,.2)}
+@keyframes drift{to{transform:translateY(-50%)}}
+
 .feature-game{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;text-decoration:none}
 .art-box{display:block;overflow:hidden}
 .art-box img{width:100%;transition:transform .8s var(--ease)}
@@ -213,3 +226,46 @@ footer .wordmark{width:136px;filter:brightness(0);opacity:.8;flex-basis:136px;ob
   .js [data-up]{opacity:1;transform:none}
   .js .words span{opacity:1}
 }
+
+/* 카드 모양 통일 */
+.art-box,.video,.shot{border-radius:24px}
+.shot,.art-box,.video{box-shadow:0 32px 56px rgba(120,70,90,.18)}
+.hand .shot.phone{border-radius:0;box-shadow:none;transform:rotate(6deg)}
+.f-choice .shot{transform:perspective(2000px) rotateY(12deg) rotateZ(-2deg)}
+.f-map .shot{transform:perspective(2400px) rotateX(10deg)}
+.collage .c2 .shot{transform:rotate(-3deg)}
+.collage .c3 .shot{transform:rotate(3deg)}
+.faces li{width:56px;height:56px;border:4px solid #FFF;box-shadow:0 8px 16px rgba(120,70,90,.2)}
+.cast{padding:0 16px}
+.panels{border-radius:32px;overflow:hidden}
+.snap{position:absolute;width:200px;height:auto;border-radius:24px;border:8px solid #FFF;box-shadow:0 32px 56px rgba(80,50,70,.24);animation:bob 7s ease-in-out infinite alternate}
+.snap.s1{right:40%;top:120px;z-index:0;rotate:-8deg}
+.snap.s2{right:-24px;bottom:136px;z-index:2;rotate:7deg;animation-delay:-3s}
+@keyframes bob{to{transform:translateY(-16px)}}
+.panel .body{z-index:1;right:96px}
+
+@media (max-width:1100px){
+  .snap{display:none}
+  .say{width:46%}
+  .wall{left:56%}
+}
+@media (max-width:760px){
+  .cast{padding:0 8px}
+  .panels{border-radius:24px}
+  .panel .body{right:auto}
+  .f-choice .shot,.f-map .shot{transform:none}
+}
+@media (max-width:960px){
+  .hero{height:auto;min-height:0;max-height:none}
+  .wall{position:relative;left:0;height:440px;overflow:hidden}
+  .tilt{left:-80px;top:-200px;width:620px;gap:12px}
+  .col img{border-radius:16px;margin-bottom:12px}
+  .hero .wrap{display:block;height:auto;padding:40px 0 64px;text-align:center}
+  .say{width:100%}
+  .say .actions{justify-content:center;margin-top:24px}
+  .bigl{margin:0 auto;width:min(300px,100%)}
+  .say h1{font-size:24px;line-height:36px;margin-top:24px}
+  .say>h1:first-child{font-size:36px;line-height:48px;margin-top:0}
+  .say .lead{font-size:16px;line-height:28px}
+}
+@media (prefers-reduced-motion:reduce){.col>div,.snap{animation:none}}
