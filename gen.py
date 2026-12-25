@@ -73,7 +73,7 @@ def page(code, sub, title, desc, body, current='', head=''):
 </main>
 <footer id="contact"><div class="wrap">
   <img class="wordmark" src="/img/studio-kkiho.png" width="1130" height="96" alt="" loading="lazy">
-  <p><strong>{t['studio']}</strong><br>{t['studio_line']}</p>
+  <p>{t['studio_line']}</p>
   <p>{t['contact']} <a href="mailto:{MAIL}">{MAIL}</a><br><a href="{base}privacy/">{t['privacy']}</a> · © 2026 STUDIO KKIHO</p>
 </div></footer>
 </body>
@@ -113,7 +113,7 @@ def build(code):
   {wall()}
   <div class="wrap">
     <div class="say">
-      <h1>{t['home_h1']}</h1>
+      <h1 class="co"><img src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO"></h1>
       <p class="lead">{t['home_lead']}</p>
       <div class="actions"><a class="btn primary" href="{base}major-in-love/">{t['see_game']}</a></div>
     </div>
