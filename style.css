@@ -293,3 +293,33 @@ footer .legal{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;wi
 /* 회사 로고 색: 여기만 바꾸면 모든 자리가 바뀝니다 */
 :root{--logo:#2B2830}
 .kk{color:var(--logo)}
+
+/* 비어 보이는 자리의 그림 */
+footer{position:relative}
+footer .koogi{width:104px;height:auto;margin:-168px 0 24px;filter:drop-shadow(0 8px 12px rgba(120,70,90,.16))}
+.statement{position:relative}
+.deco{position:absolute;width:128px;height:auto;border-radius:16px;border:6px solid #FFF;box-shadow:0 24px 40px rgba(120,70,90,.2);animation:bob 7s ease-in-out infinite alternate}
+.deco.d1{left:0;top:32px;rotate:-9deg}
+.deco.d2{right:0;top:16px;rotate:8deg;animation-delay:-2s}
+.deco.d3{left:96px;bottom:0;width:96px;rotate:7deg;animation-delay:-4s}
+.deco.d4{right:88px;bottom:8px;width:96px;rotate:-7deg;animation-delay:-5s}
+.statement p{position:relative;z-index:1}
+.side .scene{display:block;width:100%;height:auto;margin-top:48px;border-radius:16px;border:8px solid #FFF;box-shadow:0 24px 40px rgba(120,70,90,.2);rotate:-3deg}
+.banner{padding-top:32px}
+.banner img{display:block;width:100%;height:360px;object-fit:cover;border-radius:24px}
+.doc.press{padding-top:56px}
+.lost{display:block;width:120px;height:auto;margin-bottom:24px}
+@media (max-width:1100px){.deco{display:none}}
+@media (max-width:760px){
+  footer .koogi{width:80px;margin:-116px 0 16px}
+  .side .scene{margin-top:32px}
+  .banner{padding-top:16px}
+  .banner img{height:200px;border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){.deco{animation:none}}
+/* 소개 문장과 카드가 겹치지 않게 */
+.statement{min-height:520px;display:flex;flex-direction:column;justify-content:center}
+.statement p{max-width:640px;margin-left:auto;margin-right:auto}
+.deco.d3{left:56px;bottom:24px}
+.deco.d4{right:48px;bottom:40px}
+@media (max-width:1100px){.statement{min-height:0}}

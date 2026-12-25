@@ -73,6 +73,7 @@ def page(code, sub, title, desc, body, current='', head=''):
 {body}
 </main>
 <footer id="contact"><div class="wrap">
+  <img class="koogi" src="/img/koogi-sit.webp" width="341" height="360" alt="" loading="lazy">
   {KK}
   <p class="line">{t['studio_line']}</p>
   <ul class="follow">{''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SNS)}</ul>
@@ -171,6 +172,10 @@ def build(code):
 </section>
 
 <section class="wrap statement">
+  <img class="deco d1" src="/img/wall/hg-2.webp" width="400" height="600" alt="" loading="lazy">
+  <img class="deco d2" src="/img/wall/cs-2.webp" width="400" height="600" alt="" loading="lazy">
+  <img class="deco d3" src="/img/wall/yw-2.webp" width="400" height="600" alt="" loading="lazy">
+  <img class="deco d4" src="/img/wall/hs-2.webp" width="400" height="600" alt="" loading="lazy">
   <p class="words">{t['lead'].replace('<br>', '')}</p>
 </section>
 
@@ -225,6 +230,7 @@ def build(code):
     <div class="side" data-up>
       <h2>{t['info_h']}</h2>
       <div class="actions">{cta}</div>
+      <img class="scene" src="/img/walk.webp" width="900" height="506" alt="" loading="lazy">
     </div>
     <div data-up>
       {dl(t['info'])}
@@ -237,7 +243,8 @@ def build(code):
 ''', current='game', head='\n<script src="/video.js" defer></script>')
 
     page(code, 'press/', t['press_title'], t['press_desc'].format(game=game), f'''
-<article class="wrap doc">
+<div class="wrap banner"><img src="/img/campus.webp" width="1440" height="540" alt=""></div>
+<article class="wrap doc press">
   <h1>{t['press_h']}</h1>
   <p>{t['press_lead']}</p>
   <div class="actions left">{out(PRESSKIT, t['press_dl'], 'primary')}{out('mailto:' + MAIL, t['press_ask'])}</div>
@@ -298,6 +305,7 @@ with open('404.html', 'w') as f:
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="/">{KK}</a></div></header>
 <main class="wrap doc">
+  <img class="lost" src="/img/koogi-stand.webp" width="301" height="360" alt="" loading="lazy">
   <h1>찾는 페이지가 없습니다</h1>
   <p lang="en">Page not found.</p>
   <div class="actions left">{links}</div>
