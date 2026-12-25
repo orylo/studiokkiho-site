@@ -271,6 +271,6 @@ footer .wordmark{width:136px;filter:brightness(0);opacity:.8;flex-basis:136px;ob
 @media (prefers-reduced-motion:reduce){.col>div,.snap{animation:none}}
 
 /* 회사 이름은 글자 대신 로고 */
-.say h1.co img{width:100%;max-width:440px;height:auto}
+.say h1.co img{width:100%;max-width:440px;height:auto;filter:brightness(0);opacity:.86}
 .say h1.co+.lead{margin-top:32px}
 @media (max-width:960px){.say h1.co img{max-width:300px;margin:0 auto}}
