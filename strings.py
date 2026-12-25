@@ -7,7 +7,7 @@ S['ko'] = dict(
     title="전공은 연애: Who's the TOP?",
     nav=('게임', '프레스', '문의'), skip='본문으로 바로 가기', lang='언어',
     studio='STUDIO KKIHO 스튜디오 끼호', studio_line='디자이너 혼자 꾸리는 게임 스튜디오입니다.', contact='문의', privacy='개인정보처리방침',
-    home_title='STUDIO KKIHO · 스튜디오 끼호', home_h1='스튜디오 끼호', home_lead='오래 붙잡고 놀 수 있는 연애 게임을 만듭니다.',
+    home_title='STUDIO KKIHO', home_h1='STUDIO KKIHO', home_lead='오래 붙잡고 놀 수 있는 연애 게임을 만듭니다.',
     home_desc='1인 개발 스튜디오 STUDIO KKIHO. 첫 게임 『{game}』를 만들고 있습니다.', made='만든 게임', see_game='게임 보러 가기',
     home_alt='벚꽃길에서 기다리는 여섯 남자와 그 앞으로 걸어오는 신입생', group_alt='벚꽃이 핀 캠퍼스에 나란히 선 일곱 명의 남자',
     genre_line='대학 4년 동안 나를 키우면서 여섯 남자와 연애하는 BL 육성 연애 시뮬레이션',
