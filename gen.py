@@ -54,7 +54,7 @@ def page(code, sub, title, desc, body, current='', head=''):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://studiokkiho.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#3A3340">{alt}
+<meta name="theme-color" content="#FBF7F2">{alt}
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
@@ -90,15 +90,6 @@ def dl(rows):
     return '<dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in rows) + '</dl>'
 
 
-def petals():
-    return '<span class="petals" aria-hidden="true">' + '<i></i>' * 12 + '</span>'
-
-
-def marquee(t):
-    one = f'<span>{t["title"].replace(": " + SUB, "")}</span><span>{SUB}</span>'
-    return '<div class="marquee" aria-hidden="true"><div>' + one * 8 + '</div></div>'
-
-
 def build(code):
     t = S[code]
     base = '/' + t['path']
@@ -108,13 +99,11 @@ def build(code):
     page(code, '', t['home_title'], t['home_desc'].format(game=game), f'''
 <section class="home-hero">
   <img class="art" src="/img/home-1960.webp" width="1960" height="1103" alt="{t['home_alt']}">
-  {petals()}
   <div class="wrap">
     <h1>{t['home_h1']}</h1>
     <p class="lead">{t['home_lead']}</p>
   </div>
 </section>
-{marquee(t)}
 <section class="wrap block made">
   <h2 data-up>{t['made']}</h2>
   <a class="feature-game" href="{base}major-in-love/" data-up>
@@ -155,8 +144,7 @@ def build(code):
       <source media="(max-width: 640px)" srcset="/img/group-square.webp">
       <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="{t['group_alt']}">
     </picture>
-    {petals()}
-  </div>
+    </div>
   <div class="wrap sheet">
     <p class="bigl">{logo(code, t)}</p>
     <div class="pitch">
@@ -167,7 +155,6 @@ def build(code):
   </div>
 </section>
 
-{marquee(t)}
 
 <section class="wrap statement">
   <p class="words">{t['lead'].replace('<br>', '')}</p>
@@ -313,3 +300,11 @@ for weight, name in (('400', 'Regular'), ('600', 'SemiBold'), ('700', 'Bold')):
                     os.path.expanduser(f'~/Library/Fonts/Pretendard-{name}.otf'), '--text=' + text,
                     '--unicodes=U+0020-007E', '--flavor=woff2',
                     f'--output-file=fonts/pretendard-{weight}.woff2'], check=True)
+
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+serif = instantiateVariableFont(TTFont(os.path.expanduser('~/MajorInLove/assets/fonts/NotoSerifKR.ttf')), {'wght': 500})
+serif.save('/tmp/kkiho-serif.ttf')
+subprocess.run([os.path.expanduser('~/Library/Python/3.9/bin/pyftsubset'), '/tmp/kkiho-serif.ttf', '--text=' + text,
+                '--unicodes=U+0020-007E', '--flavor=woff2', '--output-file=fonts/serif-500.woff2'], check=True)
+os.remove('/tmp/kkiho-serif.ttf')
