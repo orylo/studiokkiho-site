@@ -4,6 +4,7 @@ import subprocess
 from strings import S
 
 MAIL = 'studiokkiho@gmail.com'
+KK = open('img/studio-kkiho.svg', encoding='utf-8').read().strip().replace('<svg ', '<svg class="kk" ')
 TUMBLBUG = 'https://tumblbug.com/majorinlove'
 STEAM = 'https://store.steampowered.com/app/5624950/'
 PRESSKIT = 'https://drive.google.com/drive/folders/1wp1BSslI51UsvlsJg-HL758GsuMZ_AJG'
@@ -64,7 +65,7 @@ def page(code, sub, title, desc, body, current='', head=''):
 <body class="p-{current or ('home' if not sub else 'doc')}">
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="{base}"><img src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO"></a>
+  <a class="brand" href="{base}">{KK}</a>
   <nav>{nav(base + 'major-in-love/', t['nav'][0], 'game')}{nav(base + 'press/', t['nav'][1], 'press')}{nav('#contact', t['nav'][2], 'contact')}</nav>
   <details class="langs"><summary aria-label="{t['lang']}">{t['label']}</summary><ul>{langs}</ul></details>
 </div></header>
@@ -72,7 +73,7 @@ def page(code, sub, title, desc, body, current='', head=''):
 {body}
 </main>
 <footer id="contact"><div class="wrap">
-  <img class="wordmark" src="/img/studio-kkiho.png" width="1130" height="96" alt="" loading="lazy">
+  {KK}
   <p>{t['studio_line']}</p>
   <p>{t['contact']} <a href="mailto:{MAIL}">{MAIL}</a><br><a href="{base}privacy/">{t['privacy']}</a> · © 2026 STUDIO KKIHO</p>
 </div></footer>
@@ -113,7 +114,7 @@ def build(code):
   {wall()}
   <div class="wrap">
     <div class="say">
-      <h1 class="co"><img src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO"></h1>
+      <h1 class="co">{KK}</h1>
       <p class="lead">{t['home_lead']}</p>
       <div class="actions"><a class="btn primary" href="{base}major-in-love/">{t['see_game']}</a></div>
     </div>
@@ -253,7 +254,7 @@ def build(code):
   <div class="thumbs">
     <img src="/img/group-square.webp" width="1024" height="1024" alt="{t['group_alt']}" loading="lazy">
     <img src="/img/logo-{code}.png" width="{LOGO_SIZE[code][0]}" height="{LOGO_SIZE[code][1]}" alt="{game}" loading="lazy">
-    <img class="dark" src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO" loading="lazy">
+    <a class="dark" href="/img/studio-kkiho.svg" download>{KK}</a>
   </div>
 
   <h2>{t['note_h']}</h2>
@@ -294,7 +295,7 @@ with open('404.html', 'w') as f:
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO"></a></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/">{KK}</a></div></header>
 <main class="wrap doc">
   <h1>찾는 페이지가 없습니다</h1>
   <p lang="en">Page not found.</p>

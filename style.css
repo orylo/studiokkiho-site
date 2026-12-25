@@ -36,7 +36,7 @@ p,h1,h2,h3{text-wrap:balance}
 .top{position:fixed;left:0;right:0;top:0;z-index:10;background:rgba(251,247,242,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .top .wrap{display:flex;align-items:center;gap:16px;height:64px}
 .brand{margin-right:auto}
-.brand img{width:136px;filter:brightness(0);opacity:.8}
+.brand .kk{display:block;width:136px;height:auto}
 .top nav{display:flex;gap:24px}
 .top nav a,.langs{font-size:14px;line-height:20px;text-decoration:none;white-space:nowrap}
 .top nav a{padding:8px 0;color:var(--soft);transition:color .3s var(--ease)}
@@ -173,10 +173,11 @@ a.btn.primary:hover{background:#9F2F56;border-color:#9F2F56}
 .doc .facts{margin:0}
 .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
 .thumbs .dark{grid-column:1/-1;background:var(--ink);padding:24px;width:100%}
+.thumbs .dark .kk{display:block;width:100%;height:auto;color:#FFF}
 
 footer{border-top:1px solid var(--line);font-size:14px;line-height:24px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding:64px 0}
-footer .wordmark{width:136px;filter:brightness(0);opacity:.8;flex-basis:136px;object-fit:contain;align-self:flex-start;height:auto}
+footer>.wrap>.kk{width:136px;flex-basis:136px;align-self:flex-start;height:auto}
 
 .js [data-up]{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js [data-up].in{opacity:1;transform:none}
@@ -189,7 +190,7 @@ footer .wordmark{width:136px;filter:brightness(0);opacity:.8;flex-basis:136px;ob
   .top{position:absolute}
   .top .wrap{height:auto;flex-wrap:wrap;gap:0 16px;padding:8px 0}
   .top nav{order:3;width:100%;justify-content:center}
-  .brand img{width:120px}
+  .brand .kk{width:120px}
   main{padding-top:96px}
   section,footer{scroll-margin-top:0}
   .home-hero{height:560px;min-height:0}
@@ -271,6 +272,10 @@ footer .wordmark{width:136px;filter:brightness(0);opacity:.8;flex-basis:136px;ob
 @media (prefers-reduced-motion:reduce){.col>div,.snap{animation:none}}
 
 /* 회사 이름은 글자 대신 로고 */
-.say h1.co img{width:100%;max-width:440px;height:auto;filter:brightness(0);opacity:.86}
+.say h1.co .kk{display:block;width:100%;max-width:440px;height:auto}
 .say h1.co+.lead{margin-top:32px}
-@media (max-width:960px){.say h1.co img{max-width:300px;margin:0 auto}}
+@media (max-width:960px){.say h1.co .kk{max-width:300px;margin:0 auto}}
+
+/* 회사 로고 색: 여기만 바꾸면 모든 자리가 바뀝니다 */
+:root{--logo:#2B2830}
+.kk{color:var(--logo)}
