@@ -4,6 +4,12 @@ import subprocess
 from strings import S
 
 MAIL = 'studiokkiho@gmail.com'
+
+
+def asset(name):
+    # 파일이 바뀌면 주소도 바뀌어 옛 캐시를 쓰지 않는다
+    import hashlib
+    return f"/{name}?v={hashlib.md5(open(name, 'rb').read()).hexdigest()[:8]}"
 KK = open('img/studio-kkiho.svg', encoding='utf-8').read().strip().replace('<svg ', '<svg class="kk" ')
 TUMBLBUG = 'https://tumblbug.com/majorinlove'
 STEAM = 'https://store.steampowered.com/app/5624950/'
@@ -58,9 +64,9 @@ def page(code, sub, title, desc, body, current='', head=''):
 <meta name="theme-color" content="#FBF7F2">{alt}
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="{asset('style.css')}">
 <script>document.documentElement.className='js'</script>
-<script src="/fx.js" defer></script>{head}
+<script src="{asset('fx.js')}" defer></script>{head}
 </head>
 <body class="p-{current or ('home' if not sub else 'doc')}">
 <a class="skip" href="#main">{t['skip']}</a>
@@ -240,7 +246,7 @@ def build(code):
     </div>
   </div>
 </section>
-''', current='game', head='\n<script src="/video.js" defer></script>')
+''', current='game', head='\n<script src="' + asset('video.js') + '" defer></script>')
 
     page(code, 'press/', t['press_title'], t['press_desc'].format(game=game), f'''
 <div class="wrap banner"><img src="/img/campus.webp" width="1440" height="540" alt=""></div>
@@ -300,7 +306,7 @@ with open('404.html', 'w') as f:
 <meta name="robots" content="noindex">
 <title>404 · STUDIO KKIHO</title>
 <link rel="icon" type="image/png" href="/img/favicon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="{asset('style.css')}">
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="/">{KK}</a></div></header>
