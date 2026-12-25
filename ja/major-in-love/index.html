@@ -21,9 +21,11 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<script>document.documentElement.className='js'</script>
+<script src="/fx.js" defer></script>
 <script src="/video.js" defer></script>
 </head>
-<body>
+<body class="p-game">
 <a class="skip" href="#main">本文へ移動</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/ja/"><img src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO"></a>
@@ -32,79 +34,154 @@
 </div></header>
 <main id="main">
 
-<section class="hero">
-  <picture>
-    <source media="(max-width: 640px)" srcset="/img/group-square.webp">
-    <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="桜の咲くキャンパスに並んだ7人の男性">
-  </picture>
-  <div class="wrap">
+<section class="game-hero">
+  <div class="stage">
+    <picture>
+      <source media="(max-width: 640px)" srcset="/img/group-square.webp">
+      <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="桜の咲くキャンパスに並んだ7人の男性">
+    </picture>
+    <span class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div class="wrap sheet">
     <p class="bigl"><span class="logo "><img src="/img/logo-ja.png" width="900" height="236" alt="専攻は恋愛"><span class="who">Who's the TOP?</span></span></p>
-    <h1>どちらが攻めで、どちらが受け？</h1>
-    <p class="lead">大学4年間の過ごし方で、どちらがリードするかが決まります。<br>6人の男性と恋をするBL育成恋愛シミュレーション。</p>
-    <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">Tumblbugで見る</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=japanese" rel="noopener">Steamで見る</a></div>
-    <p class="meta">PC · 2027年5月発売予定 · 成人向け</p>
+    <div class="pitch">
+      <h1>どちらが攻めで、どちらが受け？</h1>
+      <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">Tumblbugで見る</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=japanese" rel="noopener">Steamで見る</a></div>
+      <p class="meta">PC · 2027年5月発売予定 · 成人向け</p>
+    </div>
   </div>
 </section>
 
-<section class="wrap video-wrap">
-  <a class="video" href="https://youtu.be/VXXFlM0VTZ0" data-video="VXXFlM0VTZ0" data-title="紹介映像を再生" rel="noopener">
-    <img src="/img/video.webp" width="1280" height="600" alt="紹介映像を再生" loading="lazy"><span class="play" aria-hidden="true"></span>
-  </a>
-  <p class="meta">紹介映像 · 押すとYouTubeから読み込みます</p>
+<div class="marquee" aria-hidden="true"><div><span>専攻は恋愛</span><span>Who's the TOP?</span><span>専攻は恋愛</span><span>Who's the TOP?</span><span>専攻は恋愛</span><span>Who's the TOP?</span><span>専攻は恋愛</span><span>Who's the TOP?</span><span>専攻は恋愛</span><span>Who's the TOP?</span><span>専攻は恋愛</span><span>Who's the TOP?</span><span>専攻は恋愛</span><span>Who's the TOP?</span><span>専攻は恋愛</span><span>Who's the TOP?</span></div></div>
+
+<section class="wrap statement">
+  <p class="words">大学4年間の過ごし方で、どちらがリードするかが決まります。6人の男性と恋をするBL育成恋愛シミュレーション。</p>
 </section>
 
-<section class="wrap block features">
-  <h2>こんなゲームです</h2>
-  <div class="feature">
+<section class="cast" aria-labelledby="cast-h">
+  <h2 id="cast-h" class="wrap">6人の男性</h2>
+  <div class="panels">
+    <article class="panel hg" id="c-hg" role="tabpanel" aria-label="ソ・ハンギョル">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">国語国文学科の同期 · 幼なじみ</p>
+          <h3>ソ・ハンギョル</h3>
+          <p class="quote">一緒に行こう。どうせ同じ方向だろ。</p>
+        </div>
+        <img class="body" src="/img/full-hg.webp" width="800" height="1200" alt="ソ・ハンギョル" loading="lazy">
+      </div>
+    </article>
+    <article class="panel cs" id="c-cs" role="tabpanel" aria-label="キム・チョルス">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">経営学科の先輩</p>
+          <h3>キム・チョルス</h3>
+          <p class="quote">いい写りだ。新入生の表情がいちばん正直なんだよ。</p>
+        </div>
+        <img class="body" src="/img/full-cs.webp" width="800" height="1200" alt="キム・チョルス" loading="lazy">
+      </div>
+    </article>
+    <article class="panel rj" id="c-rj" role="tabpanel" aria-label="チェ・リュジン">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">物理学科の先輩</p>
+          <h3>チェ・リュジン</h3>
+          <p class="quote">心拍142。安静時の二倍。</p>
+        </div>
+        <img class="body" src="/img/full-rj.webp" width="800" height="1200" alt="チェ・リュジン" loading="lazy">
+      </div>
+    </article>
+    <article class="panel dj" id="c-dj" role="tabpanel" aria-label="パク・ドジン">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">同じ学科の同期 · ライバル</p>
+          <h3>パク・ドジン</h3>
+          <p class="quote">1点差だったな？ 惜しかったな、2位。</p>
+        </div>
+        <img class="body" src="/img/full-dj.webp" width="800" height="1200" alt="パク・ドジン" loading="lazy">
+      </div>
+    </article>
+    <article class="panel yw" id="c-yw" role="tabpanel" aria-label="キム・ヨヌ">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">現代美術科の後輩</p>
+          <h3>キム・ヨヌ</h3>
+          <p class="quote">返信はゆっくりでいいですよ。僕は早く返しますけど。</p>
+        </div>
+        <img class="body" src="/img/full-yw.webp" width="800" height="1200" alt="キム・ヨヌ" loading="lazy">
+      </div>
+    </article>
+    <article class="panel hs" id="c-hs" role="tabpanel" aria-label="カン・ヘソル">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">体育教育科の後輩</p>
+          <h3>カン・ヘソル</h3>
+          <p class="quote">うわ〜！ 先輩、それ取ったんですか!?</p>
+        </div>
+        <img class="body" src="/img/full-hs.webp" width="800" height="1200" alt="カン・ヘソル" loading="lazy">
+      </div>
+    </article>
+  </div>
+  <div class="tabs" role="tablist" aria-labelledby="cast-h"><button type="button" role="tab" class="hg" aria-controls="c-hg" aria-label="ソ・ハンギョル"><img src="/img/face-hg.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="cs" aria-controls="c-cs" aria-label="キム・チョルス"><img src="/img/face-cs.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="rj" aria-controls="c-rj" aria-label="チェ・リュジン"><img src="/img/face-rj.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="dj" aria-controls="c-dj" aria-label="パク・ドジン"><img src="/img/face-dj.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="yw" aria-controls="c-yw" aria-label="キム・ヨヌ"><img src="/img/face-yw.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="hs" aria-controls="c-hs" aria-label="カン・ヘソル"><img src="/img/face-hs.webp" width="168" height="168" alt="" loading="lazy"></button></div>
+</section>
+
+<section class="night">
+  <div class="wrap video-wrap" data-up>
+    <a class="video" href="https://youtu.be/VXXFlM0VTZ0" data-video="VXXFlM0VTZ0" data-title="紹介映像を再生" rel="noopener">
+      <img src="/img/video.webp" width="1280" height="600" alt="紹介映像を再生" loading="lazy"><span class="play" aria-hidden="true"></span>
+    </a>
+    <p class="meta">紹介映像 · 押すとYouTubeから読み込みます</p>
+  </div>
+</section>
+
+<section class="wrap block about">
+  <h2 data-up>こんなゲームです</h2>
+  <div class="f-map" data-up>
+    <div class="cap"><h3>80週の大学生活を自分で組み立てる</h3><p>平日は講義とバイト、週末は人に会いに出かけます。専攻は5つ、学期ごとに試験があります。</p></div>
     <img class="shot" src="/img/scr/ja-map.webp" width="1200" height="675" alt="ゲーム画面: キャンパスマップ" loading="lazy">
-    <div><h3>80週の大学生活を自分で組み立てる</h3><p>平日は講義とバイト、週末は人に会いに出かけます。専攻は5つ、学期ごとに試験があります。</p></div>
-  </div>
-  <div class="feature flip">
-    <img class="shot" src="/img/scr/ja-choice.webp" width="1200" height="675" alt="ゲーム画面: 選択肢" loading="lazy">
-    <div><h3>攻め受けは決まっていません</h3><p>選択と服装でリードゲージが動きます。同じ場面でも向きによって続きが変わります。</p></div>
-  </div>
-  <div class="feature">
-    <img class="shot phone" src="/img/scr/ja-phone.webp" width="462" height="934" alt="ゲーム画面: ゲーム内スマートフォン" loading="lazy">
-    <div><h3>ゲーム内のスマートフォンで連絡</h3><p>メッセンジャーに自分で文字を打って会話し、プレゼントや写真を送り合い、デートの約束をします。電話もかかってきます。</p></div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap block">
-    <h2>6人の男性</h2>
-    <ul class="chars">
-    <li class="char hg"><img src="/img/char-hg.webp" width="520" height="650" alt="ソ・ハンギョル" loading="lazy"><div class="say"><p class="quote">一緒に行こう。どうせ同じ方向だろ。</p><h3>ソ・ハンギョル</h3><p class="role">国語国文学科の同期 · 幼なじみ</p></div></li>
-    <li class="char cs"><img src="/img/char-cs.webp" width="520" height="650" alt="キム・チョルス" loading="lazy"><div class="say"><p class="quote">いい写りだ。新入生の表情がいちばん正直なんだよ。</p><h3>キム・チョルス</h3><p class="role">経営学科の先輩</p></div></li>
-    <li class="char rj"><img src="/img/char-rj.webp" width="520" height="650" alt="チェ・リュジン" loading="lazy"><div class="say"><p class="quote">心拍142。安静時の二倍。</p><h3>チェ・リュジン</h3><p class="role">物理学科の先輩</p></div></li>
-    <li class="char dj"><img src="/img/char-dj.webp" width="520" height="650" alt="パク・ドジン" loading="lazy"><div class="say"><p class="quote">1点差だったな？ 惜しかったな、2位。</p><h3>パク・ドジン</h3><p class="role">同じ学科の同期 · ライバル</p></div></li>
-    <li class="char yw"><img src="/img/char-yw.webp" width="520" height="650" alt="キム・ヨヌ" loading="lazy"><div class="say"><p class="quote">返信はゆっくりでいいですよ。僕は早く返しますけど。</p><h3>キム・ヨヌ</h3><p class="role">現代美術科の後輩</p></div></li>
-    <li class="char hs"><img src="/img/char-hs.webp" width="520" height="650" alt="カン・ヘソル" loading="lazy"><div class="say"><p class="quote">うわ〜！ 先輩、それ取ったんですか!?</p><h3>カン・ヘソル</h3><p class="role">体育教育科の後輩</p></div></li>
-    </ul>
+<section class="f-choice">
+  <div class="cap wrap-l" data-up><h3>攻め受けは決まっていません</h3><p>選択と服装でリードゲージが動きます。同じ場面でも向きによって続きが変わります。</p></div>
+  <div class="bleed" data-up><img class="shot" src="/img/scr/ja-choice.webp" width="1200" height="675" alt="ゲーム画面: 選択肢" loading="lazy"></div>
+</section>
+
+<section class="f-phone">
+  <div class="wrap">
+    <div class="cap" data-up><h3>ゲーム内のスマートフォンで連絡</h3><p>メッセンジャーに自分で文字を打って会話し、プレゼントや写真を送り合い、デートの約束をします。電話もかかってきます。</p></div>
+    <div class="hand" data-up><img class="shot phone" src="/img/scr/ja-phone.webp" width="462" height="934" alt="ゲーム画面: ゲーム内スマートフォン" loading="lazy"></div>
   </div>
 </section>
 
 <section class="wrap block">
-  <h2>ゲーム画面</h2>
-  <div class="shots">
-    <img class="shot wide" src="/img/scr/ja-title.webp" width="1200" height="675" alt="ゲーム画面: タイトル" loading="lazy">
-    <img class="shot" src="/img/scr/ja-report.webp" width="1200" height="675" alt="ゲーム画面: 一週間の結果" loading="lazy">
-    <img class="shot" src="/img/scr/ja-closet.webp" width="1200" height="675" alt="ゲーム画面: クローゼット" loading="lazy">
+  <h2 data-up>ゲーム画面</h2>
+  <div class="collage">
+    <div class="c1" data-up><img class="shot" src="/img/scr/ja-title.webp" width="1200" height="675" alt="ゲーム画面: タイトル" loading="lazy"></div>
+    <div class="c2" data-up><img class="shot" src="/img/scr/ja-report.webp" width="1200" height="675" alt="ゲーム画面: 一週間の結果" loading="lazy"></div>
+    <div class="c3" data-up><img class="shot" src="/img/scr/ja-closet.webp" width="1200" height="675" alt="ゲーム画面: クローゼット" loading="lazy"></div>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap block">
-    <h2>発売情報</h2>
-    <dl class="facts"><div><dt>対応機種</dt><dd>PC · SteamとSTOVE</dd></div><div><dt>発売</dt><dd>2027年5月予定</dd></div><div><dt>支援</dt><dd>韓国のTumblbugで2026年12月31日から2027年3月1日まで</dd></div><div><dt>レーティング</dt><dd>成人向け版と15歳以上向け版の2種類を予定</dd></div><div><dt>言語</dt><dd>韓国語、英語、日本語、中国語（簡体字・繁体字）、フランス語、スペイン語</dd></div></dl>
-    <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">Tumblbugで見る</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=japanese" rel="noopener">Steamで見る</a><a class="btn " href="https://www.youtube.com/@major_in_love" rel="noopener">YouTube</a><a class="btn " href="https://x.com/major_in_love" rel="noopener">X</a><a class="btn " href="https://www.instagram.com/major.in.love/" rel="noopener">Instagram</a><a class="btn " href="https://www.tiktok.com/@major_in_love" rel="noopener">TikTok</a></div>
-    <p class="small">STOVEのストアページは準備中です。Steamでは年齢確認が必要な場合があります。Tumblbugのページは韓国語です。</p>
-    <p class="small">男性同士の恋愛を扱い、性的な場面があるゲームです。登場人物は全員成人です。</p>
-    <p class="small">イラスト、音楽、効果音、シナリオ、翻訳、プログラミングに生成AIを使用し、企画と選定、修正、デザイン、演出は制作者が行いました。プレイ中にAIが生成する内容はありません。</p>
+  <div class="wrap block info-grid">
+    <div class="side" data-up>
+      <h2>発売情報</h2>
+      <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">Tumblbugで見る</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=japanese" rel="noopener">Steamで見る</a></div>
+      <div class="actions sns"><a class="btn " href="https://www.youtube.com/@major_in_love" rel="noopener">YouTube</a><a class="btn " href="https://x.com/major_in_love" rel="noopener">X</a><a class="btn " href="https://www.instagram.com/major.in.love/" rel="noopener">Instagram</a><a class="btn " href="https://www.tiktok.com/@major_in_love" rel="noopener">TikTok</a></div>
+    </div>
+    <div data-up>
+      <dl class="facts"><div><dt>対応機種</dt><dd>PC · SteamとSTOVE</dd></div><div><dt>発売</dt><dd>2027年5月予定</dd></div><div><dt>支援</dt><dd>韓国のTumblbugで2026年12月31日から2027年3月1日まで</dd></div><div><dt>レーティング</dt><dd>成人向け版と15歳以上向け版の2種類を予定</dd></div><div><dt>言語</dt><dd>韓国語、英語、日本語、中国語（簡体字・繁体字）、フランス語、スペイン語</dd></div></dl>
+      <p class="small">STOVEのストアページは準備中です。Steamでは年齢確認が必要な場合があります。Tumblbugのページは韓国語です。</p>
+      <p class="small">男性同士の恋愛を扱い、性的な場面があるゲームです。登場人物は全員成人です。</p>
+      <p class="small">イラスト、音楽、効果音、シナリオ、翻訳、プログラミングに生成AIを使用し、企画と選定、修正、デザイン、演出は制作者が行いました。プレイ中にAIが生成する内容はありません。</p>
+    </div>
   </div>
 </section>
 
 </main>
 <footer id="contact"><div class="wrap">
+  <img class="wordmark" src="/img/studio-kkiho.png" width="1130" height="96" alt="" loading="lazy">
   <p><strong>STUDIO KKIHO</strong><br>デザイナーがひとりで運営するゲームスタジオです。</p>
   <p>お問い合わせ <a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a><br><a href="/ja/privacy/">プライバシーポリシー</a> · © 2026 STUDIO KKIHO</p>
 </div></footer>

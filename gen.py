@@ -57,9 +57,11 @@ def page(code, sub, title, desc, body, current='', head=''):
 <meta name="theme-color" content="#3A3340">{alt}
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">{head}
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.className='js'</script>
+<script src="/fx.js" defer></script>{head}
 </head>
-<body>
+<body class="p-{current or ('home' if not sub else 'doc')}">
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="{base}"><img src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO"></a>
@@ -70,6 +72,7 @@ def page(code, sub, title, desc, body, current='', head=''):
 {body}
 </main>
 <footer id="contact"><div class="wrap">
+  <img class="wordmark" src="/img/studio-kkiho.png" width="1130" height="96" alt="" loading="lazy">
   <p><strong>{t['studio']}</strong><br>{t['studio_line']}</p>
   <p>{t['contact']} <a href="mailto:{MAIL}">{MAIL}</a><br><a href="{base}privacy/">{t['privacy']}</a> · © 2026 STUDIO KKIHO</p>
 </div></footer>
@@ -87,25 +90,39 @@ def dl(rows):
     return '<dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in rows) + '</dl>'
 
 
+def petals():
+    return '<span class="petals" aria-hidden="true">' + '<i></i>' * 12 + '</span>'
+
+
+def marquee(t):
+    one = f'<span>{t["title"].replace(": " + SUB, "")}</span><span>{SUB}</span>'
+    return '<div class="marquee" aria-hidden="true"><div>' + one * 8 + '</div></div>'
+
+
 def build(code):
     t = S[code]
     base = '/' + t['path']
     game = t['title']
+    faces = ''.join(f'<li class="{c}"><img src="/img/face-{c}.webp" width="168" height="168" alt="{n}" loading="lazy"></li>'
+                    for c, (n, r, q) in zip(CHARS, t['cast']))
     page(code, '', t['home_title'], t['home_desc'].format(game=game), f'''
-<section class="hero">
-  <a href="{base}major-in-love/"><img class="art home" src="/img/home-1960.webp" width="1960" height="1103" alt="{t['home_alt']}"></a>
+<section class="home-hero">
+  <img class="art" src="/img/home-1960.webp" width="1960" height="1103" alt="{t['home_alt']}">
+  {petals()}
+  <div class="wrap">
+    <h1>{t['home_h1']}</h1>
+    <p class="lead">{t['home_lead']}</p>
+  </div>
 </section>
-<section class="wrap intro">
-  <h1>{t['home_h1']}</h1>
-  <p class="lead">{t['home_lead']}</p>
-</section>
-<section class="wrap block">
-  <h2>{t['made']}</h2>
-  <a class="gamecard" href="{base}major-in-love/">
-    <img src="/img/group-square.webp" width="1024" height="1024" alt="">
+{marquee(t)}
+<section class="wrap block made">
+  <h2 data-up>{t['made']}</h2>
+  <a class="feature-game" href="{base}major-in-love/" data-up>
+    <span class="art-box"><img src="/img/group-square.webp" width="1024" height="1024" alt="" loading="lazy"></span>
     <span class="info">
       {logo(code, t)}
       <span class="desc">{t['genre_line']}</span>
+      <ul class="faces">{faces}</ul>
       <span class="meta">{t['meta']}</span>
       <span class="btn primary">{t['see_game']}</span>
     </span>
@@ -113,68 +130,108 @@ def build(code):
 </section>
 ''')
 
-    cards = '\n'.join(
-        f'    <li class="char {c}"><img src="/img/char-{c}.webp" width="520" height="650" alt="{n}" loading="lazy">'
-        f'<div class="say"><p class="quote">{q}</p><h3>{n}</h3><p class="role">{r}</p></div></li>'
+    panels = '\n'.join(
+        f'''    <article class="panel {c}" id="c-{c}" role="tabpanel" aria-label="{n}">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">{r}</p>
+          <h3>{n}</h3>
+          <p class="quote">{q}</p>
+        </div>
+        <img class="body" src="/img/full-{c}.webp" width="800" height="1200" alt="{n}" loading="lazy">
+      </div>
+    </article>''' for c, (n, r, q) in zip(CHARS, t['cast']))
+    tabs = ''.join(
+        f'<button type="button" role="tab" class="{c}" aria-controls="c-{c}" aria-label="{n}">'
+        f'<img src="/img/face-{c}.webp" width="168" height="168" alt="" loading="lazy"></button>'
         for c, (n, r, q) in zip(CHARS, t['cast']))
-    feats = ''
-    for i, ((h, p), key) in enumerate(zip(t['feats'], ('map', 'choice', 'phone'))):
-        flip = ' flip' if i == 1 else ''
-        feats += f'  <div class="feature{flip}">\n    {shot(code, t, key)}\n    <div><h3>{h}</h3><p>{p}</p></div>\n  </div>\n'
+    (h1, p1), (h2, p2), (h3, p3) = t['feats']
     steam = f'{STEAM}?l={t["steam"]}'
     cta = out(TUMBLBUG, t['tumblbug'], 'primary') + out(steam, t['steam_btn'])
     page(code, 'major-in-love/', f'{game} · STUDIO KKIHO', t['genre_line'], f'''
-<section class="hero">
-  <picture>
-    <source media="(max-width: 640px)" srcset="/img/group-square.webp">
-    <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="{t['group_alt']}">
-  </picture>
-  <div class="wrap">
+<section class="game-hero">
+  <div class="stage">
+    <picture>
+      <source media="(max-width: 640px)" srcset="/img/group-square.webp">
+      <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="{t['group_alt']}">
+    </picture>
+    {petals()}
+  </div>
+  <div class="wrap sheet">
     <p class="bigl">{logo(code, t)}</p>
-    <h1>{t['h1']}</h1>
-    <p class="lead">{t['lead']}</p>
-    <div class="actions">{cta}</div>
-    <p class="meta">{t['meta']}</p>
+    <div class="pitch">
+      <h1>{t['h1']}</h1>
+      <div class="actions">{cta}</div>
+      <p class="meta">{t['meta']}</p>
+    </div>
   </div>
 </section>
 
-<section class="wrap video-wrap">
-  <a class="video" href="https://youtu.be/{t['yt']}" data-video="{t['yt']}" data-title="{t['video']}" rel="noopener">
-    <img src="/img/video.webp" width="1280" height="600" alt="{t['video']}" loading="lazy"><span class="play" aria-hidden="true"></span>
-  </a>
-  <p class="meta">{t['video_note']}</p>
+{marquee(t)}
+
+<section class="wrap statement">
+  <p class="words">{t['lead'].replace('<br>', '')}</p>
 </section>
 
-<section class="wrap block features">
-  <h2>{t['about']}</h2>
-{feats}</section>
+<section class="cast" aria-labelledby="cast-h">
+  <h2 id="cast-h" class="wrap">{t['cast_h']}</h2>
+  <div class="panels">
+{panels}
+  </div>
+  <div class="tabs" role="tablist" aria-labelledby="cast-h">{tabs}</div>
+</section>
 
-<section class="band">
-  <div class="wrap block">
-    <h2>{t['cast_h']}</h2>
-    <ul class="chars">
-{cards}
-    </ul>
+<section class="night">
+  <div class="wrap video-wrap" data-up>
+    <a class="video" href="https://youtu.be/{t['yt']}" data-video="{t['yt']}" data-title="{t['video']}" rel="noopener">
+      <img src="/img/video.webp" width="1280" height="600" alt="{t['video']}" loading="lazy"><span class="play" aria-hidden="true"></span>
+    </a>
+    <p class="meta">{t['video_note']}</p>
+  </div>
+</section>
+
+<section class="wrap block about">
+  <h2 data-up>{t['about']}</h2>
+  <div class="f-map" data-up>
+    <div class="cap"><h3>{h1}</h3><p>{p1}</p></div>
+    {shot(code, t, 'map')}
+  </div>
+</section>
+
+<section class="f-choice">
+  <div class="cap wrap-l" data-up><h3>{h2}</h3><p>{p2}</p></div>
+  <div class="bleed" data-up>{shot(code, t, 'choice')}</div>
+</section>
+
+<section class="f-phone">
+  <div class="wrap">
+    <div class="cap" data-up><h3>{h3}</h3><p>{p3}</p></div>
+    <div class="hand" data-up>{shot(code, t, 'phone')}</div>
   </div>
 </section>
 
 <section class="wrap block">
-  <h2>{t['shots_h']}</h2>
-  <div class="shots">
-    {shot(code, t, 'title', 'shot wide')}
-    {shot(code, t, 'report')}
-    {shot(code, t, 'closet')}
+  <h2 data-up>{t['shots_h']}</h2>
+  <div class="collage">
+    <div class="c1" data-up>{shot(code, t, 'title')}</div>
+    <div class="c2" data-up>{shot(code, t, 'report')}</div>
+    <div class="c3" data-up>{shot(code, t, 'closet')}</div>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap block">
-    <h2>{t['info_h']}</h2>
-    {dl(t['info'])}
-    <div class="actions">{cta}{''.join(out(u, n) for n, u in SNS)}</div>
-    <p class="small">{t['info_note']}</p>
-    <p class="small">{t['adult']}</p>
-    <p class="small">{t['ai']}</p>
+  <div class="wrap block info-grid">
+    <div class="side" data-up>
+      <h2>{t['info_h']}</h2>
+      <div class="actions">{cta}</div>
+      <div class="actions sns">{''.join(out(u, n) for n, u in SNS)}</div>
+    </div>
+    <div data-up>
+      {dl(t['info'])}
+      <p class="small">{t['info_note']}</p>
+      <p class="small">{t['adult']}</p>
+      <p class="small">{t['ai']}</p>
+    </div>
   </div>
 </section>
 ''', current='game', head='\n<script src="/video.js" defer></script>')
@@ -251,7 +308,7 @@ with open('404.html', 'w') as f:
 
 # 글꼴: 한국어 · 영어 · 스페인어 · 프랑스어 페이지의 글자만 잘라 담는다(일본어 · 중국어는 기기 글꼴)
 text = ''.join(open(p).read() for c, p in PAGES if c in ('ko', 'en', 'es', 'fr')) + open('404.html').read()
-for weight, name in (('400', 'Regular'), ('600', 'SemiBold')):
+for weight, name in (('400', 'Regular'), ('600', 'SemiBold'), ('700', 'Bold')):
     subprocess.run([os.path.expanduser('~/Library/Python/3.9/bin/pyftsubset'),
                     os.path.expanduser(f'~/Library/Fonts/Pretendard-{name}.otf'), '--text=' + text,
                     '--unicodes=U+0020-007E', '--flavor=woff2',

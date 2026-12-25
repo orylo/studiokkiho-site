@@ -21,9 +21,11 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<script>document.documentElement.className='js'</script>
+<script src="/fx.js" defer></script>
 <script src="/video.js" defer></script>
 </head>
-<body>
+<body class="p-game">
 <a class="skip" href="#main">跳到內文</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/zh-hant/"><img src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO"></a>
@@ -32,79 +34,154 @@
 </div></header>
 <main id="main">
 
-<section class="hero">
-  <picture>
-    <source media="(max-width: 640px)" srcset="/img/group-square.webp">
-    <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="櫻花盛開的校園裡並肩站立的七位男性">
-  </picture>
-  <div class="wrap">
+<section class="game-hero">
+  <div class="stage">
+    <picture>
+      <source media="(max-width: 640px)" srcset="/img/group-square.webp">
+      <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="櫻花盛開的校園裡並肩站立的七位男性">
+    </picture>
+    <span class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div class="wrap sheet">
     <p class="bigl"><span class="logo "><img src="/img/logo-zh-hant.png" width="900" height="236" alt="專攻是戀愛"><span class="who">Who's the TOP?</span></span></p>
-    <h1>誰是攻，誰是受？</h1>
-    <p class="lead">大學四年怎麼過，決定由誰主導。<br>與六位男性戀愛的BL養成戀愛模擬遊戲。</p>
-    <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">在Tumblbug查看</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=tchinese" rel="noopener">在Steam查看</a></div>
-    <p class="meta">PC · 預定2027年5月發售 · 面向成人</p>
+    <div class="pitch">
+      <h1>誰是攻，誰是受？</h1>
+      <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">在Tumblbug查看</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=tchinese" rel="noopener">在Steam查看</a></div>
+      <p class="meta">PC · 預定2027年5月發售 · 面向成人</p>
+    </div>
   </div>
 </section>
 
-<section class="wrap video-wrap">
-  <a class="video" href="https://youtu.be/D2rVE2cyzKA" data-video="D2rVE2cyzKA" data-title="播放宣傳片" rel="noopener">
-    <img src="/img/video.webp" width="1280" height="600" alt="播放宣傳片" loading="lazy"><span class="play" aria-hidden="true"></span>
-  </a>
-  <p class="meta">宣傳片 · 點擊後從YouTube載入</p>
+<div class="marquee" aria-hidden="true"><div><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span></div></div>
+
+<section class="wrap statement">
+  <p class="words">大學四年怎麼過，決定由誰主導。與六位男性戀愛的BL養成戀愛模擬遊戲。</p>
 </section>
 
-<section class="wrap block features">
-  <h2>遊戲介紹</h2>
-  <div class="feature">
+<section class="cast" aria-labelledby="cast-h">
+  <h2 id="cast-h" class="wrap">六位男性</h2>
+  <div class="panels">
+    <article class="panel hg" id="c-hg" role="tabpanel" aria-label="徐韓結">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">國語國文系同屆 · 青梅竹馬</p>
+          <h3>徐韓結</h3>
+          <p class="quote">一起走吧。反正順路。</p>
+        </div>
+        <img class="body" src="/img/full-hg.webp" width="800" height="1200" alt="徐韓結" loading="lazy">
+      </div>
+    </article>
+    <article class="panel cs" id="c-cs" role="tabpanel" aria-label="金哲秀">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">企業管理系學長</p>
+          <h3>金哲秀</h3>
+          <p class="quote">拍得不錯嘛。新生的表情最誠實了。</p>
+        </div>
+        <img class="body" src="/img/full-cs.webp" width="800" height="1200" alt="金哲秀" loading="lazy">
+      </div>
+    </article>
+    <article class="panel rj" id="c-rj" role="tabpanel" aria-label="崔柳津">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">物理系學長</p>
+          <h3>崔柳津</h3>
+          <p class="quote">心率142。靜止時的兩倍。</p>
+        </div>
+        <img class="body" src="/img/full-rj.webp" width="800" height="1200" alt="崔柳津" loading="lazy">
+      </div>
+    </article>
+    <article class="panel dj" id="c-dj" role="tabpanel" aria-label="朴道振">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">同系同屆 · 對手</p>
+          <h3>朴道振</h3>
+          <p class="quote">就差1分啊？真可惜，第2名。</p>
+        </div>
+        <img class="body" src="/img/full-dj.webp" width="800" height="1200" alt="朴道振" loading="lazy">
+      </div>
+    </article>
+    <article class="panel yw" id="c-yw" role="tabpanel" aria-label="金延宇">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">現代美術系學弟</p>
+          <h3>金延宇</h3>
+          <p class="quote">回覆慢慢來就好。我會回得很快就是了。</p>
+        </div>
+        <img class="body" src="/img/full-yw.webp" width="800" height="1200" alt="金延宇" loading="lazy">
+      </div>
+    </article>
+    <article class="panel hs" id="c-hs" role="tabpanel" aria-label="姜海率">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">體育教育系學弟</p>
+          <h3>姜海率</h3>
+          <p class="quote">哇~！學長，那個你接住了?!</p>
+        </div>
+        <img class="body" src="/img/full-hs.webp" width="800" height="1200" alt="姜海率" loading="lazy">
+      </div>
+    </article>
+  </div>
+  <div class="tabs" role="tablist" aria-labelledby="cast-h"><button type="button" role="tab" class="hg" aria-controls="c-hg" aria-label="徐韓結"><img src="/img/face-hg.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="cs" aria-controls="c-cs" aria-label="金哲秀"><img src="/img/face-cs.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="rj" aria-controls="c-rj" aria-label="崔柳津"><img src="/img/face-rj.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="dj" aria-controls="c-dj" aria-label="朴道振"><img src="/img/face-dj.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="yw" aria-controls="c-yw" aria-label="金延宇"><img src="/img/face-yw.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="hs" aria-controls="c-hs" aria-label="姜海率"><img src="/img/face-hs.webp" width="168" height="168" alt="" loading="lazy"></button></div>
+</section>
+
+<section class="night">
+  <div class="wrap video-wrap" data-up>
+    <a class="video" href="https://youtu.be/D2rVE2cyzKA" data-video="D2rVE2cyzKA" data-title="播放宣傳片" rel="noopener">
+      <img src="/img/video.webp" width="1280" height="600" alt="播放宣傳片" loading="lazy"><span class="play" aria-hidden="true"></span>
+    </a>
+    <p class="meta">宣傳片 · 點擊後從YouTube載入</p>
+  </div>
+</section>
+
+<section class="wrap block about">
+  <h2 data-up>遊戲介紹</h2>
+  <div class="f-map" data-up>
+    <div class="cap"><h3>親手安排80週的大學生活</h3><p>平日上課、打工，週末出門見人。共有5個主修，每學期都有考試。</p></div>
     <img class="shot" src="/img/scr/zh-hant-map.webp" width="1200" height="675" alt="遊戲畫面：校園地圖" loading="lazy">
-    <div><h3>親手安排80週的大學生活</h3><p>平日上課、打工，週末出門見人。共有5個主修，每學期都有考試。</p></div>
-  </div>
-  <div class="feature flip">
-    <img class="shot" src="/img/scr/zh-hant-choice.webp" width="1200" height="675" alt="遊戲畫面：選項" loading="lazy">
-    <div><h3>攻受並不固定</h3><p>選擇和穿著會推動主導條。同一場景會因方向不同而有不同發展。</p></div>
-  </div>
-  <div class="feature">
-    <img class="shot phone" src="/img/scr/zh-hant-phone.webp" width="462" height="934" alt="遊戲畫面：遊戲內手機" loading="lazy">
-    <div><h3>用遊戲裡的手機聯絡</h3><p>在聊天軟體裡親手打字對話，互送禮物和照片，約定約會。還會接到電話。</p></div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap block">
-    <h2>六位男性</h2>
-    <ul class="chars">
-    <li class="char hg"><img src="/img/char-hg.webp" width="520" height="650" alt="徐韓結" loading="lazy"><div class="say"><p class="quote">一起走吧。反正順路。</p><h3>徐韓結</h3><p class="role">國語國文系同屆 · 青梅竹馬</p></div></li>
-    <li class="char cs"><img src="/img/char-cs.webp" width="520" height="650" alt="金哲秀" loading="lazy"><div class="say"><p class="quote">拍得不錯嘛。新生的表情最誠實了。</p><h3>金哲秀</h3><p class="role">企業管理系學長</p></div></li>
-    <li class="char rj"><img src="/img/char-rj.webp" width="520" height="650" alt="崔柳津" loading="lazy"><div class="say"><p class="quote">心率142。靜止時的兩倍。</p><h3>崔柳津</h3><p class="role">物理系學長</p></div></li>
-    <li class="char dj"><img src="/img/char-dj.webp" width="520" height="650" alt="朴道振" loading="lazy"><div class="say"><p class="quote">就差1分啊？真可惜，第2名。</p><h3>朴道振</h3><p class="role">同系同屆 · 對手</p></div></li>
-    <li class="char yw"><img src="/img/char-yw.webp" width="520" height="650" alt="金延宇" loading="lazy"><div class="say"><p class="quote">回覆慢慢來就好。我會回得很快就是了。</p><h3>金延宇</h3><p class="role">現代美術系學弟</p></div></li>
-    <li class="char hs"><img src="/img/char-hs.webp" width="520" height="650" alt="姜海率" loading="lazy"><div class="say"><p class="quote">哇~！學長，那個你接住了?!</p><h3>姜海率</h3><p class="role">體育教育系學弟</p></div></li>
-    </ul>
+<section class="f-choice">
+  <div class="cap wrap-l" data-up><h3>攻受並不固定</h3><p>選擇和穿著會推動主導條。同一場景會因方向不同而有不同發展。</p></div>
+  <div class="bleed" data-up><img class="shot" src="/img/scr/zh-hant-choice.webp" width="1200" height="675" alt="遊戲畫面：選項" loading="lazy"></div>
+</section>
+
+<section class="f-phone">
+  <div class="wrap">
+    <div class="cap" data-up><h3>用遊戲裡的手機聯絡</h3><p>在聊天軟體裡親手打字對話，互送禮物和照片，約定約會。還會接到電話。</p></div>
+    <div class="hand" data-up><img class="shot phone" src="/img/scr/zh-hant-phone.webp" width="462" height="934" alt="遊戲畫面：遊戲內手機" loading="lazy"></div>
   </div>
 </section>
 
 <section class="wrap block">
-  <h2>遊戲畫面</h2>
-  <div class="shots">
-    <img class="shot wide" src="/img/scr/zh-hant-title.webp" width="1200" height="675" alt="遊戲畫面：標題" loading="lazy">
-    <img class="shot" src="/img/scr/zh-hant-report.webp" width="1200" height="675" alt="遊戲畫面：每週結算" loading="lazy">
-    <img class="shot" src="/img/scr/zh-hant-closet.webp" width="1200" height="675" alt="遊戲畫面：衣櫃" loading="lazy">
+  <h2 data-up>遊戲畫面</h2>
+  <div class="collage">
+    <div class="c1" data-up><img class="shot" src="/img/scr/zh-hant-title.webp" width="1200" height="675" alt="遊戲畫面：標題" loading="lazy"></div>
+    <div class="c2" data-up><img class="shot" src="/img/scr/zh-hant-report.webp" width="1200" height="675" alt="遊戲畫面：每週結算" loading="lazy"></div>
+    <div class="c3" data-up><img class="shot" src="/img/scr/zh-hant-closet.webp" width="1200" height="675" alt="遊戲畫面：衣櫃" loading="lazy"></div>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap block">
-    <h2>發售資訊</h2>
-    <dl class="facts"><div><dt>平台</dt><dd>PC · Steam與STOVE</dd></div><div><dt>發售</dt><dd>預定2027年5月</dd></div><div><dt>群眾募資</dt><dd>韓國Tumblbug，2026年12月31日至2027年3月1日</dd></div><div><dt>分級</dt><dd>預定推出成人版與15歲以上版兩種</dd></div><div><dt>語言</dt><dd>韓語、英語、日語、簡體中文、繁體中文、法語、西班牙語</dd></div></dl>
-    <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">在Tumblbug查看</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=tchinese" rel="noopener">在Steam查看</a><a class="btn " href="https://www.youtube.com/@major_in_love" rel="noopener">YouTube</a><a class="btn " href="https://x.com/major_in_love" rel="noopener">X</a><a class="btn " href="https://www.instagram.com/major.in.love/" rel="noopener">Instagram</a><a class="btn " href="https://www.tiktok.com/@major_in_love" rel="noopener">TikTok</a></div>
-    <p class="small">STOVE商店頁面準備中。Steam可能需要年齡驗證。Tumblbug頁面為韓文。</p>
-    <p class="small">本遊戲描寫男性之間的戀愛，包含性場面。登場人物皆為成年人。</p>
-    <p class="small">美術、音樂、音效、劇本、翻譯和程式使用了生成式AI，企劃、挑選、修整、設計和演出由製作者完成。遊戲執行時不會由AI生成任何內容。</p>
+  <div class="wrap block info-grid">
+    <div class="side" data-up>
+      <h2>發售資訊</h2>
+      <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">在Tumblbug查看</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=tchinese" rel="noopener">在Steam查看</a></div>
+      <div class="actions sns"><a class="btn " href="https://www.youtube.com/@major_in_love" rel="noopener">YouTube</a><a class="btn " href="https://x.com/major_in_love" rel="noopener">X</a><a class="btn " href="https://www.instagram.com/major.in.love/" rel="noopener">Instagram</a><a class="btn " href="https://www.tiktok.com/@major_in_love" rel="noopener">TikTok</a></div>
+    </div>
+    <div data-up>
+      <dl class="facts"><div><dt>平台</dt><dd>PC · Steam與STOVE</dd></div><div><dt>發售</dt><dd>預定2027年5月</dd></div><div><dt>群眾募資</dt><dd>韓國Tumblbug，2026年12月31日至2027年3月1日</dd></div><div><dt>分級</dt><dd>預定推出成人版與15歲以上版兩種</dd></div><div><dt>語言</dt><dd>韓語、英語、日語、簡體中文、繁體中文、法語、西班牙語</dd></div></dl>
+      <p class="small">STOVE商店頁面準備中。Steam可能需要年齡驗證。Tumblbug頁面為韓文。</p>
+      <p class="small">本遊戲描寫男性之間的戀愛，包含性場面。登場人物皆為成年人。</p>
+      <p class="small">美術、音樂、音效、劇本、翻譯和程式使用了生成式AI，企劃、挑選、修整、設計和演出由製作者完成。遊戲執行時不會由AI生成任何內容。</p>
+    </div>
   </div>
 </section>
 
 </main>
 <footer id="contact"><div class="wrap">
+  <img class="wordmark" src="/img/studio-kkiho.png" width="1130" height="96" alt="" loading="lazy">
   <p><strong>STUDIO KKIHO</strong><br>由一位設計師獨自經營的遊戲工作室。</p>
   <p>聯絡 <a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a><br><a href="/zh-hant/privacy/">隱私權政策</a> · © 2026 STUDIO KKIHO</p>
 </div></footer>

@@ -21,9 +21,11 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<script>document.documentElement.className='js'</script>
+<script src="/fx.js" defer></script>
 <script src="/video.js" defer></script>
 </head>
-<body>
+<body class="p-game">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/en/"><img src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO"></a>
@@ -32,79 +34,154 @@
 </div></header>
 <main id="main">
 
-<section class="hero">
-  <picture>
-    <source media="(max-width: 640px)" srcset="/img/group-square.webp">
-    <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="Seven men standing side by side on a campus in full bloom">
-  </picture>
-  <div class="wrap">
+<section class="game-hero">
+  <div class="stage">
+    <picture>
+      <source media="(max-width: 640px)" srcset="/img/group-square.webp">
+      <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="Seven men standing side by side on a campus in full bloom">
+    </picture>
+    <span class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div class="wrap sheet">
     <p class="bigl"><span class="logo "><img src="/img/logo-en.png" width="900" height="224" alt="Major in Love"><span class="who">Who's the TOP?</span></span></p>
-    <h1>Who's the top, and who's the bottom?</h1>
-    <p class="lead">How you spend four years of college decides who takes the lead. <br>A BL raising and dating sim with six men to love.</p>
-    <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">View on Tumblbug</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=english" rel="noopener">View on Steam</a></div>
-    <p class="meta">PC · Planned for May 2027 · For adults</p>
+    <div class="pitch">
+      <h1>Who's the top, and who's the bottom?</h1>
+      <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">View on Tumblbug</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=english" rel="noopener">View on Steam</a></div>
+      <p class="meta">PC · Planned for May 2027 · For adults</p>
+    </div>
   </div>
 </section>
 
-<section class="wrap video-wrap">
-  <a class="video" href="https://youtu.be/D2rVE2cyzKA" data-video="D2rVE2cyzKA" data-title="Play the trailer" rel="noopener">
-    <img src="/img/video.webp" width="1280" height="600" alt="Play the trailer" loading="lazy"><span class="play" aria-hidden="true"></span>
-  </a>
-  <p class="meta">Trailer · loads from YouTube when you press it</p>
+<div class="marquee" aria-hidden="true"><div><span>Major in Love</span><span>Who's the TOP?</span><span>Major in Love</span><span>Who's the TOP?</span><span>Major in Love</span><span>Who's the TOP?</span><span>Major in Love</span><span>Who's the TOP?</span><span>Major in Love</span><span>Who's the TOP?</span><span>Major in Love</span><span>Who's the TOP?</span><span>Major in Love</span><span>Who's the TOP?</span><span>Major in Love</span><span>Who's the TOP?</span></div></div>
+
+<section class="wrap statement">
+  <p class="words">How you spend four years of college decides who takes the lead. A BL raising and dating sim with six men to love.</p>
 </section>
 
-<section class="wrap block features">
-  <h2>About the game</h2>
-  <div class="feature">
+<section class="cast" aria-labelledby="cast-h">
+  <h2 id="cast-h" class="wrap">Six men</h2>
+  <div class="panels">
+    <article class="panel hg" id="c-hg" role="tabpanel" aria-label="Seo Hangyeol">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">Literature, same year · childhood friend</p>
+          <h3>Seo Hangyeol</h3>
+          <p class="quote">Let's go together. Same direction anyway.</p>
+        </div>
+        <img class="body" src="/img/full-hg.webp" width="800" height="1200" alt="Seo Hangyeol" loading="lazy">
+      </div>
+    </article>
+    <article class="panel cs" id="c-cs" role="tabpanel" aria-label="Kim Chulsoo">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">Business, senior</p>
+          <h3>Kim Chulsoo</h3>
+          <p class="quote">Came out nice. Freshman faces are the most honest, see.</p>
+        </div>
+        <img class="body" src="/img/full-cs.webp" width="800" height="1200" alt="Kim Chulsoo" loading="lazy">
+      </div>
+    </article>
+    <article class="panel rj" id="c-rj" role="tabpanel" aria-label="Choi Ryujin">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">Physics, senior</p>
+          <h3>Choi Ryujin</h3>
+          <p class="quote">Heart rate 142. Double my resting rate.</p>
+        </div>
+        <img class="body" src="/img/full-rj.webp" width="800" height="1200" alt="Choi Ryujin" loading="lazy">
+      </div>
+    </article>
+    <article class="panel dj" id="c-dj" role="tabpanel" aria-label="Park Dojin">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">Same major and year · rival</p>
+          <h3>Park Dojin</h3>
+          <p class="quote">One point off, huh? Tough luck, second place.</p>
+        </div>
+        <img class="body" src="/img/full-dj.webp" width="800" height="1200" alt="Park Dojin" loading="lazy">
+      </div>
+    </article>
+    <article class="panel yw" id="c-yw" role="tabpanel" aria-label="Kim Yeonwoo">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">Contemporary Art, junior</p>
+          <h3>Kim Yeonwoo</h3>
+          <p class="quote">Take your time replying. I'll be quick, though.</p>
+        </div>
+        <img class="body" src="/img/full-yw.webp" width="800" height="1200" alt="Kim Yeonwoo" loading="lazy">
+      </div>
+    </article>
+    <article class="panel hs" id="c-hs" role="tabpanel" aria-label="Kang Haesol">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">Physical Education, junior</p>
+          <h3>Kang Haesol</h3>
+          <p class="quote">Whoa~! Sunbae, you caught that?!</p>
+        </div>
+        <img class="body" src="/img/full-hs.webp" width="800" height="1200" alt="Kang Haesol" loading="lazy">
+      </div>
+    </article>
+  </div>
+  <div class="tabs" role="tablist" aria-labelledby="cast-h"><button type="button" role="tab" class="hg" aria-controls="c-hg" aria-label="Seo Hangyeol"><img src="/img/face-hg.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="cs" aria-controls="c-cs" aria-label="Kim Chulsoo"><img src="/img/face-cs.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="rj" aria-controls="c-rj" aria-label="Choi Ryujin"><img src="/img/face-rj.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="dj" aria-controls="c-dj" aria-label="Park Dojin"><img src="/img/face-dj.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="yw" aria-controls="c-yw" aria-label="Kim Yeonwoo"><img src="/img/face-yw.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="hs" aria-controls="c-hs" aria-label="Kang Haesol"><img src="/img/face-hs.webp" width="168" height="168" alt="" loading="lazy"></button></div>
+</section>
+
+<section class="night">
+  <div class="wrap video-wrap" data-up>
+    <a class="video" href="https://youtu.be/D2rVE2cyzKA" data-video="D2rVE2cyzKA" data-title="Play the trailer" rel="noopener">
+      <img src="/img/video.webp" width="1280" height="600" alt="Play the trailer" loading="lazy"><span class="play" aria-hidden="true"></span>
+    </a>
+    <p class="meta">Trailer · loads from YouTube when you press it</p>
+  </div>
+</section>
+
+<section class="wrap block about">
+  <h2 data-up>About the game</h2>
+  <div class="f-map" data-up>
+    <div class="cap"><h3>Plan 80 weeks of college life</h3><p>On weekdays you attend classes and work shifts. On weekends you go out to meet people. There are five majors and exams every semester.</p></div>
     <img class="shot" src="/img/scr/en-map.webp" width="1200" height="675" alt="Game screen: campus map" loading="lazy">
-    <div><h3>Plan 80 weeks of college life</h3><p>On weekdays you attend classes and work shifts. On weekends you go out to meet people. There are five majors and exams every semester.</p></div>
-  </div>
-  <div class="feature flip">
-    <img class="shot" src="/img/scr/en-choice.webp" width="1200" height="675" alt="Game screen: picking a reply" loading="lazy">
-    <div><h3>Top and bottom are not fixed</h3><p>Your choices and outfits move a lead gauge. The same scene continues differently depending on the direction.</p></div>
-  </div>
-  <div class="feature">
-    <img class="shot phone" src="/img/scr/en-phone.webp" width="462" height="934" alt="Game screen: in game smartphone" loading="lazy">
-    <div><h3>Stay in touch on an in game phone</h3><p>Type your own messages, trade gifts and photos, and set up dates. Calls come in too.</p></div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap block">
-    <h2>Six men</h2>
-    <ul class="chars">
-    <li class="char hg"><img src="/img/char-hg.webp" width="520" height="650" alt="Seo Hangyeol" loading="lazy"><div class="say"><p class="quote">Let's go together. Same direction anyway.</p><h3>Seo Hangyeol</h3><p class="role">Literature, same year · childhood friend</p></div></li>
-    <li class="char cs"><img src="/img/char-cs.webp" width="520" height="650" alt="Kim Chulsoo" loading="lazy"><div class="say"><p class="quote">Came out nice. Freshman faces are the most honest, see.</p><h3>Kim Chulsoo</h3><p class="role">Business, senior</p></div></li>
-    <li class="char rj"><img src="/img/char-rj.webp" width="520" height="650" alt="Choi Ryujin" loading="lazy"><div class="say"><p class="quote">Heart rate 142. Double my resting rate.</p><h3>Choi Ryujin</h3><p class="role">Physics, senior</p></div></li>
-    <li class="char dj"><img src="/img/char-dj.webp" width="520" height="650" alt="Park Dojin" loading="lazy"><div class="say"><p class="quote">One point off, huh? Tough luck, second place.</p><h3>Park Dojin</h3><p class="role">Same major and year · rival</p></div></li>
-    <li class="char yw"><img src="/img/char-yw.webp" width="520" height="650" alt="Kim Yeonwoo" loading="lazy"><div class="say"><p class="quote">Take your time replying. I'll be quick, though.</p><h3>Kim Yeonwoo</h3><p class="role">Contemporary Art, junior</p></div></li>
-    <li class="char hs"><img src="/img/char-hs.webp" width="520" height="650" alt="Kang Haesol" loading="lazy"><div class="say"><p class="quote">Whoa~! Sunbae, you caught that?!</p><h3>Kang Haesol</h3><p class="role">Physical Education, junior</p></div></li>
-    </ul>
+<section class="f-choice">
+  <div class="cap wrap-l" data-up><h3>Top and bottom are not fixed</h3><p>Your choices and outfits move a lead gauge. The same scene continues differently depending on the direction.</p></div>
+  <div class="bleed" data-up><img class="shot" src="/img/scr/en-choice.webp" width="1200" height="675" alt="Game screen: picking a reply" loading="lazy"></div>
+</section>
+
+<section class="f-phone">
+  <div class="wrap">
+    <div class="cap" data-up><h3>Stay in touch on an in game phone</h3><p>Type your own messages, trade gifts and photos, and set up dates. Calls come in too.</p></div>
+    <div class="hand" data-up><img class="shot phone" src="/img/scr/en-phone.webp" width="462" height="934" alt="Game screen: in game smartphone" loading="lazy"></div>
   </div>
 </section>
 
 <section class="wrap block">
-  <h2>Screenshots</h2>
-  <div class="shots">
-    <img class="shot wide" src="/img/scr/en-title.webp" width="1200" height="675" alt="Game screen: title" loading="lazy">
-    <img class="shot" src="/img/scr/en-report.webp" width="1200" height="675" alt="Game screen: weekly results" loading="lazy">
-    <img class="shot" src="/img/scr/en-closet.webp" width="1200" height="675" alt="Game screen: closet" loading="lazy">
+  <h2 data-up>Screenshots</h2>
+  <div class="collage">
+    <div class="c1" data-up><img class="shot" src="/img/scr/en-title.webp" width="1200" height="675" alt="Game screen: title" loading="lazy"></div>
+    <div class="c2" data-up><img class="shot" src="/img/scr/en-report.webp" width="1200" height="675" alt="Game screen: weekly results" loading="lazy"></div>
+    <div class="c3" data-up><img class="shot" src="/img/scr/en-closet.webp" width="1200" height="675" alt="Game screen: closet" loading="lazy"></div>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap block">
-    <h2>Release information</h2>
-    <dl class="facts"><div><dt>Platform</dt><dd>PC · Steam and STOVE</dd></div><div><dt>Release</dt><dd>Planned for May 2027</dd></div><div><dt>Funding</dt><dd>Tumblbug (Korea), December 31, 2026 to March 1, 2027</dd></div><div><dt>Rating</dt><dd>Two versions planned: adults only and 15+</dd></div><div><dt>Languages</dt><dd>Korean, English, Japanese, Simplified and Traditional Chinese, French, Spanish</dd></div></dl>
-    <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">View on Tumblbug</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=english" rel="noopener">View on Steam</a><a class="btn " href="https://www.youtube.com/@major_in_love" rel="noopener">YouTube</a><a class="btn " href="https://x.com/major_in_love" rel="noopener">X</a><a class="btn " href="https://www.instagram.com/major.in.love/" rel="noopener">Instagram</a><a class="btn " href="https://www.tiktok.com/@major_in_love" rel="noopener">TikTok</a></div>
-    <p class="small">The STOVE store page is being prepared. Steam may ask you to verify your age. The Tumblbug page is in Korean.</p>
-    <p class="small">This game depicts romance between men and includes sexual scenes. All characters are adults.</p>
-    <p class="small">Generative AI was used for artwork, music, sound effects, script, translation and programming. The developer planned the game and selected, retouched, designed and directed the results. No AI runs inside the game while you play.</p>
+  <div class="wrap block info-grid">
+    <div class="side" data-up>
+      <h2>Release information</h2>
+      <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">View on Tumblbug</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=english" rel="noopener">View on Steam</a></div>
+      <div class="actions sns"><a class="btn " href="https://www.youtube.com/@major_in_love" rel="noopener">YouTube</a><a class="btn " href="https://x.com/major_in_love" rel="noopener">X</a><a class="btn " href="https://www.instagram.com/major.in.love/" rel="noopener">Instagram</a><a class="btn " href="https://www.tiktok.com/@major_in_love" rel="noopener">TikTok</a></div>
+    </div>
+    <div data-up>
+      <dl class="facts"><div><dt>Platform</dt><dd>PC · Steam and STOVE</dd></div><div><dt>Release</dt><dd>Planned for May 2027</dd></div><div><dt>Funding</dt><dd>Tumblbug (Korea), December 31, 2026 to March 1, 2027</dd></div><div><dt>Rating</dt><dd>Two versions planned: adults only and 15+</dd></div><div><dt>Languages</dt><dd>Korean, English, Japanese, Simplified and Traditional Chinese, French, Spanish</dd></div></dl>
+      <p class="small">The STOVE store page is being prepared. Steam may ask you to verify your age. The Tumblbug page is in Korean.</p>
+      <p class="small">This game depicts romance between men and includes sexual scenes. All characters are adults.</p>
+      <p class="small">Generative AI was used for artwork, music, sound effects, script, translation and programming. The developer planned the game and selected, retouched, designed and directed the results. No AI runs inside the game while you play.</p>
+    </div>
   </div>
 </section>
 
 </main>
 <footer id="contact"><div class="wrap">
+  <img class="wordmark" src="/img/studio-kkiho.png" width="1130" height="96" alt="" loading="lazy">
   <p><strong>STUDIO KKIHO</strong><br>A game studio run by one designer.</p>
   <p>Contact <a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a><br><a href="/en/privacy/">Privacy Policy</a> · © 2026 STUDIO KKIHO</p>
 </div></footer>

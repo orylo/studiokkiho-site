@@ -21,9 +21,11 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<script>document.documentElement.className='js'</script>
+<script src="/fx.js" defer></script>
 <script src="/video.js" defer></script>
 </head>
-<body>
+<body class="p-game">
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/fr/"><img src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO"></a>
@@ -32,79 +34,154 @@
 </div></header>
 <main id="main">
 
-<section class="hero">
-  <picture>
-    <source media="(max-width: 640px)" srcset="/img/group-square.webp">
-    <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="Sept hommes côte à côte sur un campus en fleurs">
-  </picture>
-  <div class="wrap">
+<section class="game-hero">
+  <div class="stage">
+    <picture>
+      <source media="(max-width: 640px)" srcset="/img/group-square.webp">
+      <img class="art" src="/img/group-1960.webp" srcset="/img/group-980.webp 980w, /img/group-1960.webp 1960w" sizes="100vw" width="1960" height="919" alt="Sept hommes côte à côte sur un campus en fleurs">
+    </picture>
+    <span class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div class="wrap sheet">
     <p class="bigl"><span class="logo "><img src="/img/logo-fr.png" width="900" height="195" alt="Majeure : Amour"><span class="who">Who's the TOP?</span></span></p>
-    <h1>Qui est l’actif, qui est le passif ?</h1>
-    <p class="lead">Votre façon de vivre ces quatre années décide qui mène. <br>Une romance BL avec six hommes à aimer.</p>
-    <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">Voir sur Tumblbug</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=french" rel="noopener">Voir sur Steam</a></div>
-    <p class="meta">PC · Prévu en mai 2027 · Pour adultes</p>
+    <div class="pitch">
+      <h1>Qui est l’actif, qui est le passif ?</h1>
+      <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">Voir sur Tumblbug</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=french" rel="noopener">Voir sur Steam</a></div>
+      <p class="meta">PC · Prévu en mai 2027 · Pour adultes</p>
+    </div>
   </div>
 </section>
 
-<section class="wrap video-wrap">
-  <a class="video" href="https://youtu.be/D2rVE2cyzKA" data-video="D2rVE2cyzKA" data-title="Lire la bande-annonce" rel="noopener">
-    <img src="/img/video.webp" width="1280" height="600" alt="Lire la bande-annonce" loading="lazy"><span class="play" aria-hidden="true"></span>
-  </a>
-  <p class="meta">Bande-annonce · chargée depuis YouTube quand vous cliquez</p>
+<div class="marquee" aria-hidden="true"><div><span>Majeure : Amour</span><span>Who's the TOP?</span><span>Majeure : Amour</span><span>Who's the TOP?</span><span>Majeure : Amour</span><span>Who's the TOP?</span><span>Majeure : Amour</span><span>Who's the TOP?</span><span>Majeure : Amour</span><span>Who's the TOP?</span><span>Majeure : Amour</span><span>Who's the TOP?</span><span>Majeure : Amour</span><span>Who's the TOP?</span><span>Majeure : Amour</span><span>Who's the TOP?</span></div></div>
+
+<section class="wrap statement">
+  <p class="words">Votre façon de vivre ces quatre années décide qui mène. Une romance BL avec six hommes à aimer.</p>
 </section>
 
-<section class="wrap block features">
-  <h2>Le jeu</h2>
-  <div class="feature">
+<section class="cast" aria-labelledby="cast-h">
+  <h2 id="cast-h" class="wrap">Six hommes</h2>
+  <div class="panels">
+    <article class="panel hg" id="c-hg" role="tabpanel" aria-label="Seo Hangyeol">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">Lettres, même promo · ami d’enfance</p>
+          <h3>Seo Hangyeol</h3>
+          <p class="quote">Allons-y ensemble. C’est la même direction, de toute façon.</p>
+        </div>
+        <img class="body" src="/img/full-hg.webp" width="800" height="1200" alt="Seo Hangyeol" loading="lazy">
+      </div>
+    </article>
+    <article class="panel cs" id="c-cs" role="tabpanel" aria-label="Kim Chulsoo">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">Gestion, aîné</p>
+          <h3>Kim Chulsoo</h3>
+          <p class="quote">Elle est réussie. Les têtes de première année sont les plus honnêtes, tu vois.</p>
+        </div>
+        <img class="body" src="/img/full-cs.webp" width="800" height="1200" alt="Kim Chulsoo" loading="lazy">
+      </div>
+    </article>
+    <article class="panel rj" id="c-rj" role="tabpanel" aria-label="Choi Ryujin">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">Physique, aîné</p>
+          <h3>Choi Ryujin</h3>
+          <p class="quote">Pouls : 142. Le double du repos.</p>
+        </div>
+        <img class="body" src="/img/full-rj.webp" width="800" height="1200" alt="Choi Ryujin" loading="lazy">
+      </div>
+    </article>
+    <article class="panel dj" id="c-dj" role="tabpanel" aria-label="Park Dojin">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">Même filière, même promo · rival</p>
+          <h3>Park Dojin</h3>
+          <p class="quote">Un point d’écart, hein ? Dommage, deuxième.</p>
+        </div>
+        <img class="body" src="/img/full-dj.webp" width="800" height="1200" alt="Park Dojin" loading="lazy">
+      </div>
+    </article>
+    <article class="panel yw" id="c-yw" role="tabpanel" aria-label="Kim Yeonwoo">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">Art contemporain, cadet</p>
+          <h3>Kim Yeonwoo</h3>
+          <p class="quote">Vous pouvez répondre sans vous presser. Moi, je répondrai vite.</p>
+        </div>
+        <img class="body" src="/img/full-yw.webp" width="800" height="1200" alt="Kim Yeonwoo" loading="lazy">
+      </div>
+    </article>
+    <article class="panel hs" id="c-hs" role="tabpanel" aria-label="Kang Haesol">
+      <div class="wrap">
+        <div class="txt">
+          <p class="role">Éducation physique, cadet</p>
+          <h3>Kang Haesol</h3>
+          <p class="quote">Waouh~ ! Sunbae, vous l’avez attrapé ?!</p>
+        </div>
+        <img class="body" src="/img/full-hs.webp" width="800" height="1200" alt="Kang Haesol" loading="lazy">
+      </div>
+    </article>
+  </div>
+  <div class="tabs" role="tablist" aria-labelledby="cast-h"><button type="button" role="tab" class="hg" aria-controls="c-hg" aria-label="Seo Hangyeol"><img src="/img/face-hg.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="cs" aria-controls="c-cs" aria-label="Kim Chulsoo"><img src="/img/face-cs.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="rj" aria-controls="c-rj" aria-label="Choi Ryujin"><img src="/img/face-rj.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="dj" aria-controls="c-dj" aria-label="Park Dojin"><img src="/img/face-dj.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="yw" aria-controls="c-yw" aria-label="Kim Yeonwoo"><img src="/img/face-yw.webp" width="168" height="168" alt="" loading="lazy"></button><button type="button" role="tab" class="hs" aria-controls="c-hs" aria-label="Kang Haesol"><img src="/img/face-hs.webp" width="168" height="168" alt="" loading="lazy"></button></div>
+</section>
+
+<section class="night">
+  <div class="wrap video-wrap" data-up>
+    <a class="video" href="https://youtu.be/D2rVE2cyzKA" data-video="D2rVE2cyzKA" data-title="Lire la bande-annonce" rel="noopener">
+      <img src="/img/video.webp" width="1280" height="600" alt="Lire la bande-annonce" loading="lazy"><span class="play" aria-hidden="true"></span>
+    </a>
+    <p class="meta">Bande-annonce · chargée depuis YouTube quand vous cliquez</p>
+  </div>
+</section>
+
+<section class="wrap block about">
+  <h2 data-up>Le jeu</h2>
+  <div class="f-map" data-up>
+    <div class="cap"><h3>Organisez 80 semaines de vie étudiante</h3><p>En semaine, cours et petits boulots. Le week-end, on sort voir du monde. Cinq filières et des examens chaque semestre.</p></div>
     <img class="shot" src="/img/scr/fr-map.webp" width="1200" height="675" alt="Écran du jeu : plan du campus" loading="lazy">
-    <div><h3>Organisez 80 semaines de vie étudiante</h3><p>En semaine, cours et petits boulots. Le week-end, on sort voir du monde. Cinq filières et des examens chaque semestre.</p></div>
-  </div>
-  <div class="feature flip">
-    <img class="shot" src="/img/scr/fr-choice.webp" width="1200" height="675" alt="Écran du jeu : choix de réponse" loading="lazy">
-    <div><h3>Les rôles ne sont pas fixés</h3><p>Vos choix et vos tenues font bouger une jauge d’initiative. La même scène se poursuit autrement selon le sens.</p></div>
-  </div>
-  <div class="feature">
-    <img class="shot phone" src="/img/scr/fr-phone.webp" width="462" height="934" alt="Écran du jeu : téléphone" loading="lazy">
-    <div><h3>Gardez le contact sur le téléphone du jeu</h3><p>Écrivez vos propres messages, échangez cadeaux et photos, fixez des rendez-vous. On vous appelle aussi.</p></div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap block">
-    <h2>Six hommes</h2>
-    <ul class="chars">
-    <li class="char hg"><img src="/img/char-hg.webp" width="520" height="650" alt="Seo Hangyeol" loading="lazy"><div class="say"><p class="quote">Allons-y ensemble. C’est la même direction, de toute façon.</p><h3>Seo Hangyeol</h3><p class="role">Lettres, même promo · ami d’enfance</p></div></li>
-    <li class="char cs"><img src="/img/char-cs.webp" width="520" height="650" alt="Kim Chulsoo" loading="lazy"><div class="say"><p class="quote">Elle est réussie. Les têtes de première année sont les plus honnêtes, tu vois.</p><h3>Kim Chulsoo</h3><p class="role">Gestion, aîné</p></div></li>
-    <li class="char rj"><img src="/img/char-rj.webp" width="520" height="650" alt="Choi Ryujin" loading="lazy"><div class="say"><p class="quote">Pouls : 142. Le double du repos.</p><h3>Choi Ryujin</h3><p class="role">Physique, aîné</p></div></li>
-    <li class="char dj"><img src="/img/char-dj.webp" width="520" height="650" alt="Park Dojin" loading="lazy"><div class="say"><p class="quote">Un point d’écart, hein ? Dommage, deuxième.</p><h3>Park Dojin</h3><p class="role">Même filière, même promo · rival</p></div></li>
-    <li class="char yw"><img src="/img/char-yw.webp" width="520" height="650" alt="Kim Yeonwoo" loading="lazy"><div class="say"><p class="quote">Vous pouvez répondre sans vous presser. Moi, je répondrai vite.</p><h3>Kim Yeonwoo</h3><p class="role">Art contemporain, cadet</p></div></li>
-    <li class="char hs"><img src="/img/char-hs.webp" width="520" height="650" alt="Kang Haesol" loading="lazy"><div class="say"><p class="quote">Waouh~ ! Sunbae, vous l’avez attrapé ?!</p><h3>Kang Haesol</h3><p class="role">Éducation physique, cadet</p></div></li>
-    </ul>
+<section class="f-choice">
+  <div class="cap wrap-l" data-up><h3>Les rôles ne sont pas fixés</h3><p>Vos choix et vos tenues font bouger une jauge d’initiative. La même scène se poursuit autrement selon le sens.</p></div>
+  <div class="bleed" data-up><img class="shot" src="/img/scr/fr-choice.webp" width="1200" height="675" alt="Écran du jeu : choix de réponse" loading="lazy"></div>
+</section>
+
+<section class="f-phone">
+  <div class="wrap">
+    <div class="cap" data-up><h3>Gardez le contact sur le téléphone du jeu</h3><p>Écrivez vos propres messages, échangez cadeaux et photos, fixez des rendez-vous. On vous appelle aussi.</p></div>
+    <div class="hand" data-up><img class="shot phone" src="/img/scr/fr-phone.webp" width="462" height="934" alt="Écran du jeu : téléphone" loading="lazy"></div>
   </div>
 </section>
 
 <section class="wrap block">
-  <h2>Captures d’écran</h2>
-  <div class="shots">
-    <img class="shot wide" src="/img/scr/fr-title.webp" width="1200" height="675" alt="Écran du jeu : écran titre" loading="lazy">
-    <img class="shot" src="/img/scr/fr-report.webp" width="1200" height="675" alt="Écran du jeu : bilan de la semaine" loading="lazy">
-    <img class="shot" src="/img/scr/fr-closet.webp" width="1200" height="675" alt="Écran du jeu : garde-robe" loading="lazy">
+  <h2 data-up>Captures d’écran</h2>
+  <div class="collage">
+    <div class="c1" data-up><img class="shot" src="/img/scr/fr-title.webp" width="1200" height="675" alt="Écran du jeu : écran titre" loading="lazy"></div>
+    <div class="c2" data-up><img class="shot" src="/img/scr/fr-report.webp" width="1200" height="675" alt="Écran du jeu : bilan de la semaine" loading="lazy"></div>
+    <div class="c3" data-up><img class="shot" src="/img/scr/fr-closet.webp" width="1200" height="675" alt="Écran du jeu : garde-robe" loading="lazy"></div>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap block">
-    <h2>Informations de sortie</h2>
-    <dl class="facts"><div><dt>Plateforme</dt><dd>PC · Steam et STOVE</dd></div><div><dt>Sortie</dt><dd>Prévue en mai 2027</dd></div><div><dt>Financement</dt><dd>Tumblbug (Corée), du 31 décembre 2026 au 1er mars 2027</dd></div><div><dt>Âge</dt><dd>Deux versions prévues : adultes uniquement et 15 ans et plus</dd></div><div><dt>Langues</dt><dd>Coréen, anglais, japonais, chinois simplifié et traditionnel, français, espagnol</dd></div></dl>
-    <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">Voir sur Tumblbug</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=french" rel="noopener">Voir sur Steam</a><a class="btn " href="https://www.youtube.com/@major_in_love" rel="noopener">YouTube</a><a class="btn " href="https://x.com/major_in_love" rel="noopener">X</a><a class="btn " href="https://www.instagram.com/major.in.love/" rel="noopener">Instagram</a><a class="btn " href="https://www.tiktok.com/@major_in_love" rel="noopener">TikTok</a></div>
-    <p class="small">La page STOVE est en préparation. Steam peut demander de vérifier votre âge. La page Tumblbug est en coréen.</p>
-    <p class="small">Ce jeu met en scène des romances entre hommes et contient des scènes sexuelles. Tous les personnages sont adultes.</p>
-    <p class="small">Une IA générative a été utilisée pour les illustrations, la musique, les effets sonores, le scénario, la traduction et la programmation. La personne qui développe le jeu l’a conçu et a sélectionné, retouché, mis en page et dirigé les résultats. Aucune IA ne génère de contenu pendant que vous jouez.</p>
+  <div class="wrap block info-grid">
+    <div class="side" data-up>
+      <h2>Informations de sortie</h2>
+      <div class="actions"><a class="btn primary" href="https://tumblbug.com/majorinlove" rel="noopener">Voir sur Tumblbug</a><a class="btn " href="https://store.steampowered.com/app/5624950/?l=french" rel="noopener">Voir sur Steam</a></div>
+      <div class="actions sns"><a class="btn " href="https://www.youtube.com/@major_in_love" rel="noopener">YouTube</a><a class="btn " href="https://x.com/major_in_love" rel="noopener">X</a><a class="btn " href="https://www.instagram.com/major.in.love/" rel="noopener">Instagram</a><a class="btn " href="https://www.tiktok.com/@major_in_love" rel="noopener">TikTok</a></div>
+    </div>
+    <div data-up>
+      <dl class="facts"><div><dt>Plateforme</dt><dd>PC · Steam et STOVE</dd></div><div><dt>Sortie</dt><dd>Prévue en mai 2027</dd></div><div><dt>Financement</dt><dd>Tumblbug (Corée), du 31 décembre 2026 au 1er mars 2027</dd></div><div><dt>Âge</dt><dd>Deux versions prévues : adultes uniquement et 15 ans et plus</dd></div><div><dt>Langues</dt><dd>Coréen, anglais, japonais, chinois simplifié et traditionnel, français, espagnol</dd></div></dl>
+      <p class="small">La page STOVE est en préparation. Steam peut demander de vérifier votre âge. La page Tumblbug est en coréen.</p>
+      <p class="small">Ce jeu met en scène des romances entre hommes et contient des scènes sexuelles. Tous les personnages sont adultes.</p>
+      <p class="small">Une IA générative a été utilisée pour les illustrations, la musique, les effets sonores, le scénario, la traduction et la programmation. La personne qui développe le jeu l’a conçu et a sélectionné, retouché, mis en page et dirigé les résultats. Aucune IA ne génère de contenu pendant que vous jouez.</p>
+    </div>
   </div>
 </section>
 
 </main>
 <footer id="contact"><div class="wrap">
+  <img class="wordmark" src="/img/studio-kkiho.png" width="1130" height="96" alt="" loading="lazy">
   <p><strong>STUDIO KKIHO</strong><br>Un studio de jeux tenu par une seule personne, graphiste de métier.</p>
   <p>Contact <a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a><br><a href="/fr/privacy/">Politique de confidentialité</a> · © 2026 STUDIO KKIHO</p>
 </div></footer>

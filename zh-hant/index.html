@@ -21,8 +21,10 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<script>document.documentElement.className='js'</script>
+<script src="/fx.js" defer></script>
 </head>
-<body>
+<body class="p-home">
 <a class="skip" href="#main">跳到內文</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/zh-hant/"><img src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO"></a>
@@ -31,20 +33,23 @@
 </div></header>
 <main id="main">
 
-<section class="hero">
-  <a href="/zh-hant/major-in-love/"><img class="art home" src="/img/home-1960.webp" width="1960" height="1103" alt="六位男性在櫻花路上等待，一位新生向他們走來"></a>
+<section class="home-hero">
+  <img class="art" src="/img/home-1960.webp" width="1960" height="1103" alt="六位男性在櫻花路上等待，一位新生向他們走來">
+  <span class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <div class="wrap">
+    <h1>STUDIO KKIHO</h1>
+    <p class="lead">我們製作能讓人長久沉浸的戀愛遊戲。</p>
+  </div>
 </section>
-<section class="wrap intro">
-  <h1>STUDIO KKIHO</h1>
-  <p class="lead">我們製作能讓人長久沉浸的戀愛遊戲。</p>
-</section>
-<section class="wrap block">
-  <h2>開發中的遊戲</h2>
-  <a class="gamecard" href="/zh-hant/major-in-love/">
-    <img src="/img/group-square.webp" width="1024" height="1024" alt="">
+<div class="marquee" aria-hidden="true"><div><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span><span>專攻是戀愛</span><span>Who's the TOP?</span></div></div>
+<section class="wrap block made">
+  <h2 data-up>開發中的遊戲</h2>
+  <a class="feature-game" href="/zh-hant/major-in-love/" data-up>
+    <span class="art-box"><img src="/img/group-square.webp" width="1024" height="1024" alt="" loading="lazy"></span>
     <span class="info">
       <span class="logo "><img src="/img/logo-zh-hant.png" width="900" height="236" alt="專攻是戀愛"><span class="who">Who's the TOP?</span></span>
       <span class="desc">在大學四年裡培養自己，並與六位男性戀愛的BL養成戀愛模擬遊戲</span>
+      <ul class="faces"><li class="hg"><img src="/img/face-hg.webp" width="168" height="168" alt="徐韓結" loading="lazy"></li><li class="cs"><img src="/img/face-cs.webp" width="168" height="168" alt="金哲秀" loading="lazy"></li><li class="rj"><img src="/img/face-rj.webp" width="168" height="168" alt="崔柳津" loading="lazy"></li><li class="dj"><img src="/img/face-dj.webp" width="168" height="168" alt="朴道振" loading="lazy"></li><li class="yw"><img src="/img/face-yw.webp" width="168" height="168" alt="金延宇" loading="lazy"></li><li class="hs"><img src="/img/face-hs.webp" width="168" height="168" alt="姜海率" loading="lazy"></li></ul>
       <span class="meta">PC · 預定2027年5月發售 · 面向成人</span>
       <span class="btn primary">查看遊戲</span>
     </span>
@@ -53,6 +58,7 @@
 
 </main>
 <footer id="contact"><div class="wrap">
+  <img class="wordmark" src="/img/studio-kkiho.png" width="1130" height="96" alt="" loading="lazy">
   <p><strong>STUDIO KKIHO</strong><br>由一位設計師獨自經營的遊戲工作室。</p>
   <p>聯絡 <a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a><br><a href="/zh-hant/privacy/">隱私權政策</a> · © 2026 STUDIO KKIHO</p>
 </div></footer>

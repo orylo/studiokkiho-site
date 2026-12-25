@@ -21,8 +21,10 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<script>document.documentElement.className='js'</script>
+<script src="/fx.js" defer></script>
 </head>
-<body>
+<body class="p-home">
 <a class="skip" href="#main">본문으로 바로 가기</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/img/studio-kkiho.png" width="1130" height="96" alt="STUDIO KKIHO"></a>
@@ -31,20 +33,23 @@
 </div></header>
 <main id="main">
 
-<section class="hero">
-  <a href="/major-in-love/"><img class="art home" src="/img/home-1960.webp" width="1960" height="1103" alt="벚꽃길에서 기다리는 여섯 남자와 그 앞으로 걸어오는 신입생"></a>
+<section class="home-hero">
+  <img class="art" src="/img/home-1960.webp" width="1960" height="1103" alt="벚꽃길에서 기다리는 여섯 남자와 그 앞으로 걸어오는 신입생">
+  <span class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <div class="wrap">
+    <h1>스튜디오 끼호</h1>
+    <p class="lead">오래 붙잡고 놀 수 있는 연애 게임을 만듭니다.</p>
+  </div>
 </section>
-<section class="wrap intro">
-  <h1>스튜디오 끼호</h1>
-  <p class="lead">오래 붙잡고 놀 수 있는 연애 게임을 만듭니다.</p>
-</section>
-<section class="wrap block">
-  <h2>만든 게임</h2>
-  <a class="gamecard" href="/major-in-love/">
-    <img src="/img/group-square.webp" width="1024" height="1024" alt="">
+<div class="marquee" aria-hidden="true"><div><span>전공은 연애</span><span>Who's the TOP?</span><span>전공은 연애</span><span>Who's the TOP?</span><span>전공은 연애</span><span>Who's the TOP?</span><span>전공은 연애</span><span>Who's the TOP?</span><span>전공은 연애</span><span>Who's the TOP?</span><span>전공은 연애</span><span>Who's the TOP?</span><span>전공은 연애</span><span>Who's the TOP?</span><span>전공은 연애</span><span>Who's the TOP?</span></div></div>
+<section class="wrap block made">
+  <h2 data-up>만든 게임</h2>
+  <a class="feature-game" href="/major-in-love/" data-up>
+    <span class="art-box"><img src="/img/group-square.webp" width="1024" height="1024" alt="" loading="lazy"></span>
     <span class="info">
       <span class="logo "><img src="/img/logo-ko.png" width="900" height="233" alt="전공은 연애"><span class="who">Who's the TOP?</span></span>
       <span class="desc">대학 4년 동안 나를 키우면서 여섯 남자와 연애하는 BL 육성 연애 시뮬레이션</span>
+      <ul class="faces"><li class="hg"><img src="/img/face-hg.webp" width="168" height="168" alt="서한결" loading="lazy"></li><li class="cs"><img src="/img/face-cs.webp" width="168" height="168" alt="김철수" loading="lazy"></li><li class="rj"><img src="/img/face-rj.webp" width="168" height="168" alt="최류진" loading="lazy"></li><li class="dj"><img src="/img/face-dj.webp" width="168" height="168" alt="박도진" loading="lazy"></li><li class="yw"><img src="/img/face-yw.webp" width="168" height="168" alt="김연우" loading="lazy"></li><li class="hs"><img src="/img/face-hs.webp" width="168" height="168" alt="강해솔" loading="lazy"></li></ul>
       <span class="meta">PC · 2027년 5월 출시 예정 · 성인 대상</span>
       <span class="btn primary">게임 보러 가기</span>
     </span>
@@ -53,6 +58,7 @@
 
 </main>
 <footer id="contact"><div class="wrap">
+  <img class="wordmark" src="/img/studio-kkiho.png" width="1130" height="96" alt="" loading="lazy">
   <p><strong>STUDIO KKIHO 스튜디오 끼호</strong><br>디자이너 혼자 꾸리는 게임 스튜디오입니다.</p>
   <p>문의 <a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a><br><a href="/privacy/">개인정보처리방침</a> · © 2026 STUDIO KKIHO</p>
 </div></footer>
