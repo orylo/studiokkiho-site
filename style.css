@@ -368,3 +368,20 @@ footer .legal{align-items:center}
 @media (min-width:600px) and (max-width:839px){
   .art-box{width:100%;max-width:520px;justify-self:center}
 }
+.brand{flex:none}
+.langs summary{gap:var(--s-4)}
+footer a{min-width:0}
+.follow a{position:relative}
+.follow a::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:max(100%,44px);transform:translateX(-50%)}
+@media (max-width:599px){
+  .top .wrap,.top nav{gap:var(--s-8)}
+  .top nav a{min-width:0}
+  .top nav a,.langs{font-size:var(--f-12)}
+  .langs summary{padding-left:var(--s-8)}
+}
+@media (min-width:600px) and (max-width:960px){
+  .tilt{width:calc(100% + 400px)}
+}
+@media (min-width:840px) and (max-width:1199px){
+  .panel .body{max-height:calc(100% - var(--s-96));object-fit:contain;object-position:100% 100%}
+}
