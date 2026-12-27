@@ -72,7 +72,7 @@ def page(code, sub, title, desc, body, current='', head=''):
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="{base}">{KK}</a>
-  <nav>{nav(base + 'major-in-love/', t['nav'][0], 'game')}{nav(base + 'press/', t['nav'][1], 'press')}{nav('#contact', t['nav'][2], 'contact')}</nav>
+  <nav>{nav(base + 'major-in-love/', t['nav'][0], 'game')}{nav(base + 'press/', t['nav'][1], 'press')}{nav(base + 'contact/', t['nav'][2], 'contact')}</nav>
   <details class="langs"><summary aria-label="{t['lang']}">{t['label']}</summary><ul>{langs}</ul></details>
 </div></header>
 <main id="main">
@@ -253,8 +253,11 @@ def build(code):
 <article class="wrap doc press">
   <h1>{t['press_h']}</h1>
   <p>{t['press_lead']}</p>
-  <div class="actions left">{out(PRESSKIT, t['press_dl'], 'primary')}{out('mailto:' + MAIL, t['press_ask'])}</div>
+  <div class="actions left">{out(PRESSKIT, t['press_dl'], 'primary')}{out(base + 'contact/?type=0', t['press_ask'])}</div>
   <p class="sub">{t['press_drive']}</p>
+
+  <h2>{t['inside_h']}</h2>
+  <ul class="inside">{''.join(f'<li>{x}</li>' for x in t['inside'])}</ul>
 
   <h2>{t['facts_h']}</h2>
   {dl(t['facts'])}
@@ -268,13 +271,34 @@ def build(code):
   <div class="thumbs">
     <img src="/img/group-square.webp" width="1024" height="1024" alt="{t['group_alt']}" loading="lazy">
     <img src="/img/logo-{code}.png" width="{LOGO_SIZE[code][0]}" height="{LOGO_SIZE[code][1]}" alt="{game}" loading="lazy">
-    <a class="dark" href="/img/studio-kkiho.svg" download>{KK}</a>
   </div>
+  <p><a class="get" href="/img/studio-kkiho.svg" download>{t['logo_dl']}</a></p>
 
   <h2>{t['note_h']}</h2>
   <p>{t['adult']} {t['ai']} {t['dev_note']}</p>
 </article>
 ''', current='press')
+
+    base = '/' + t['path']
+    types = ''.join(f'<option>{x}</option>' for x in t['c_types'])
+    page(code, 'contact/', f"{t['c_h']} · STUDIO KKIHO", t['c_lead'], f'''
+<article class="wrap doc contact">
+  <h1>{t['c_h']}</h1>
+  <p>{t['c_lead']}</p>
+  <form id="ask" data-to="{MAIL}" data-long="{t['c_long']}" data-done="{t['c_done']}" data-fail="{t['c_fail']}">
+    <label>{t['c_type']}<select name="type">{types}</select></label>
+    <label>{t['c_name']}<input name="who" autocomplete="name" maxlength="60"></label>
+    <label>{t['c_body']}<textarea name="body" rows="8" required></textarea></label>
+    <div class="actions left">
+      <button class="btn primary" type="submit" data-go="app">{t['c_app']}</button>
+      <button class="btn" type="submit" data-go="gmail">{t['c_gmail']}</button>
+      <button class="btn" type="button" data-go="copy">{t['c_copy']}</button>
+    </div>
+    <p class="status" role="status"></p>
+  </form>
+  <p class="addr"><a href="mailto:{MAIL}">{MAIL}</a> <button class="btn" type="button" data-go="addr">{t['c_addr']}</button></p>
+</article>
+''', current='contact', head='\n<script src="' + asset('contact.js') + '" defer></script>')
 
     github = f'<a href="{GITHUB_PV}">{t["pv_github"]}</a>'
     mail = f'<a href="mailto:{MAIL}">{MAIL}</a>'

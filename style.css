@@ -178,8 +178,6 @@ a.btn.primary:hover{background:#9F2F56;border-color:#9F2F56}
 .doc p{margin-top:var(--s-12)}
 .doc .facts{margin:0}
 .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-16);align-items:center}
-.thumbs .dark{grid-column:1/-1;background:var(--ink);padding:var(--s-24);width:100%}
-.thumbs .dark .kk{display:block;width:100%;height:auto;color:#FFF}
 
 footer{background:#F3EDE6;font-size:var(--f-14);line-height:var(--l-24);color:var(--soft);text-align:center}
 footer .wrap{display:flex;flex-direction:column;align-items:center;padding:var(--s-96) 0 var(--s-48)}
@@ -385,3 +383,15 @@ footer a{min-width:0}
 @media (min-width:840px) and (max-width:1199px){
   .panel .body{max-height:calc(100% - var(--s-96));object-fit:contain;object-position:100% 100%}
 }
+/* 프레스킷 목록, 문의 */
+.inside{padding-left:var(--s-24);margin:var(--s-8) 0 var(--s-24)}
+.get{display:inline-flex;align-items:center;min-height:44px}
+.contact form{display:grid;gap:var(--s-16);margin:var(--s-24) 0}
+.contact label{display:grid;gap:var(--s-8);font-size:var(--f-14);font-weight:700}
+.contact input,.contact select,.contact textarea{box-sizing:border-box;width:100%;min-height:48px;padding:var(--s-12) var(--s-16);border:1px solid var(--soft);border-radius:var(--r-16);background:#FFF;color:var(--ink);font-family:inherit;font-size:var(--f-16);font-weight:400}
+.contact textarea{resize:vertical}
+.contact .actions{margin:0}
+.contact button.btn{cursor:pointer;font-family:inherit}
+.contact .status:empty{display:none}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-16)}
+.contact button.btn:not(.primary),.addr button.btn{background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
