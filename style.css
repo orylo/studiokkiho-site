@@ -394,4 +394,5 @@ footer a{min-width:0}
 .contact button.btn{cursor:pointer;font-family:inherit}
 .contact .status:empty{display:none}
 .addr{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-16)}
-.contact button.btn:not(.primary),.addr button.btn{background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.contact .trap{position:absolute;left:-10000px}
+.contact button.btn:disabled{opacity:.5;cursor:default}

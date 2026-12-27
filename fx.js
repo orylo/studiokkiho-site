@@ -1,4 +1,4 @@
-// 화면에 들어오면 떠오르기, 여섯 남자 넘기기
+// 화면에 들어오면 떠오르기, 인물 넘기기
 (function () {
   var seen = new IntersectionObserver(function (list) {
     list.forEach(function (e) {

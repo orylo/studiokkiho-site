@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact · STUDIO KKIHO</title>
-<meta name="description" content="We put your text into an email. Press send in your mail window.">
+<meta name="description" content="Your message goes straight to the STUDIO KKIHO inbox.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contact · STUDIO KKIHO">
-<meta property="og:description" content="We put your text into an email. Press send in your mail window.">
+<meta property="og:description" content="Your message goes straight to the STUDIO KKIHO inbox.">
 <meta property="og:image" content="https://studiokkiho.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBF7F2">
@@ -20,10 +20,10 @@
 <link rel="alternate" hreflang="fr" href="https://studiokkiho.com/fr/contact/">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=4ec37d65">
+<link rel="stylesheet" href="/style.css?v=7b5776bb">
 <script>document.documentElement.className='js'</script>
-<script src="/fx.js?v=34321c05" defer></script>
-<script src="/contact.js?v=aab3f3c4" defer></script>
+<script src="/fx.js?v=fa598d52" defer></script>
+<script src="/contact.js?v=5d671d93" defer></script>
 </head>
 <body class="p-contact">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,19 +36,18 @@
 
 <article class="wrap doc contact">
   <h1>Contact</h1>
-  <p>We put your text into an email. Press send in your mail window.</p>
-  <form id="ask" data-to="studiokkiho@gmail.com" data-long="Your message is long, so we copied it. Paste it into the mail window." data-done="Copied." data-fail="Could not copy. Please select and copy it yourself.">
+  <p>Your message goes straight to the STUDIO KKIHO inbox.</p>
+  <form id="ask" data-api="/api/contact" data-sending="Sending." data-sent="Sent. Thank you." data-fail="Could not send. Try again in a moment or write to the address below.">
     <label>Topic<select name="type"><option>Press and streaming</option><option>Bug report</option><option>Feedback</option><option>Something else</option></select></label>
     <label>Name (optional)<input name="who" autocomplete="name" maxlength="60"></label>
-    <label>Message<textarea name="body" rows="8" required></textarea></label>
-    <div class="actions left">
-      <button class="btn primary" type="submit" data-go="app">Open in mail app</button>
-      <button class="btn" type="submit" data-go="gmail">Open in Gmail</button>
-      <button class="btn" type="button" data-go="copy">Copy message</button>
-    </div>
+    <label>Your email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+    <label>Message<textarea name="body" rows="8" maxlength="5000" required></textarea></label>
+    <p class="trap" aria-hidden="true"><label>website<input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <div class="actions left"><button class="btn primary" type="submit">Send</button></div>
     <p class="status" role="status"></p>
+    <p class="sub">We use what you enter only to reply and handle your request. <a href="/en/privacy/">Privacy Policy</a></p>
   </form>
-  <p class="addr"><a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a> <button class="btn" type="button" data-go="addr">Copy address</button></p>
+  <p class="addr"><a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a></p>
 </article>
 
 </main>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>联系 · STUDIO KKIHO</title>
-<meta name="description" content="填写的内容会转到邮件窗口，请在邮件窗口点击发送。">
+<meta name="description" content="您的留言会直接发送到STUDIO KKIHO的邮箱。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="联系 · STUDIO KKIHO">
-<meta property="og:description" content="填写的内容会转到邮件窗口，请在邮件窗口点击发送。">
+<meta property="og:description" content="您的留言会直接发送到STUDIO KKIHO的邮箱。">
 <meta property="og:image" content="https://studiokkiho.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBF7F2">
@@ -20,10 +20,10 @@
 <link rel="alternate" hreflang="fr" href="https://studiokkiho.com/fr/contact/">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=4ec37d65">
+<link rel="stylesheet" href="/style.css?v=7b5776bb">
 <script>document.documentElement.className='js'</script>
-<script src="/fx.js?v=34321c05" defer></script>
-<script src="/contact.js?v=aab3f3c4" defer></script>
+<script src="/fx.js?v=fa598d52" defer></script>
+<script src="/contact.js?v=5d671d93" defer></script>
 </head>
 <body class="p-contact">
 <a class="skip" href="#main">跳到正文</a>
@@ -36,19 +36,18 @@
 
 <article class="wrap doc contact">
   <h1>联系</h1>
-  <p>填写的内容会转到邮件窗口，请在邮件窗口点击发送。</p>
-  <form id="ask" data-to="studiokkiho@gmail.com" data-long="内容较长，正文已复制，请粘贴到邮件窗口。" data-done="已复制。" data-fail="复制失败，请手动选择复制。">
+  <p>您的留言会直接发送到STUDIO KKIHO的邮箱。</p>
+  <form id="ask" data-api="/api/contact" data-sending="正在发送。" data-sent="已发送，谢谢。" data-fail="发送失败。请稍后重试，或发送到下方邮箱。">
     <label>类别<select name="type"><option>采访与直播</option><option>问题反馈</option><option>意见与支持</option><option>其他</option></select></label>
     <label>姓名（选填）<input name="who" autocomplete="name" maxlength="60"></label>
-    <label>内容<textarea name="body" rows="8" required></textarea></label>
-    <div class="actions left">
-      <button class="btn primary" type="submit" data-go="app">用邮件应用打开</button>
-      <button class="btn" type="submit" data-go="gmail">用Gmail打开</button>
-      <button class="btn" type="button" data-go="copy">复制内容</button>
-    </div>
+    <label>回复邮箱<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+    <label>内容<textarea name="body" rows="8" maxlength="5000" required></textarea></label>
+    <p class="trap" aria-hidden="true"><label>website<input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <div class="actions left"><button class="btn primary" type="submit">发送</button></div>
     <p class="status" role="status"></p>
+    <p class="sub">您填写的内容仅用于回复和处理咨询。 <a href="/zh-hans/privacy/">隐私政策</a></p>
   </form>
-  <p class="addr"><a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a> <button class="btn" type="button" data-go="addr">复制地址</button></p>
+  <p class="addr"><a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a></p>
 </article>
 
 </main>

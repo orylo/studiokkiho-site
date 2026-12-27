@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>お問い合わせ · STUDIO KKIHO</title>
-<meta name="description" content="入力した内容をメール画面に移します。送信はメール画面で押してください。">
+<meta name="description" content="お送りいただいた内容はSTUDIO KKIHOに直接届きます。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="お問い合わせ · STUDIO KKIHO">
-<meta property="og:description" content="入力した内容をメール画面に移します。送信はメール画面で押してください。">
+<meta property="og:description" content="お送りいただいた内容はSTUDIO KKIHOに直接届きます。">
 <meta property="og:image" content="https://studiokkiho.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBF7F2">
@@ -20,10 +20,10 @@
 <link rel="alternate" hreflang="fr" href="https://studiokkiho.com/fr/contact/">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=4ec37d65">
+<link rel="stylesheet" href="/style.css?v=7b5776bb">
 <script>document.documentElement.className='js'</script>
-<script src="/fx.js?v=34321c05" defer></script>
-<script src="/contact.js?v=aab3f3c4" defer></script>
+<script src="/fx.js?v=fa598d52" defer></script>
+<script src="/contact.js?v=5d671d93" defer></script>
 </head>
 <body class="p-contact">
 <a class="skip" href="#main">本文へ移動</a>
@@ -36,19 +36,18 @@
 
 <article class="wrap doc contact">
   <h1>お問い合わせ</h1>
-  <p>入力した内容をメール画面に移します。送信はメール画面で押してください。</p>
-  <form id="ask" data-to="studiokkiho@gmail.com" data-long="長いため本文をコピーしました。メール画面に貼り付けてください。" data-done="コピーしました。" data-fail="コピーできませんでした。選択してコピーしてください。">
+  <p>お送りいただいた内容はSTUDIO KKIHOに直接届きます。</p>
+  <form id="ask" data-api="/api/contact" data-sending="送信しています。" data-sent="送信しました。ありがとうございます。" data-fail="送信できませんでした。少し待ってもう一度お試しいただくか、下のアドレスにお送りください。">
     <label>種類<select name="type"><option>取材・配信</option><option>不具合の報告</option><option>ご意見・応援</option><option>その他</option></select></label>
     <label>お名前（任意）<input name="who" autocomplete="name" maxlength="60"></label>
-    <label>内容<textarea name="body" rows="8" required></textarea></label>
-    <div class="actions left">
-      <button class="btn primary" type="submit" data-go="app">メールアプリで開く</button>
-      <button class="btn" type="submit" data-go="gmail">Gmailで開く</button>
-      <button class="btn" type="button" data-go="copy">内容をコピー</button>
-    </div>
+    <label>返信先メールアドレス<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+    <label>内容<textarea name="body" rows="8" maxlength="5000" required></textarea></label>
+    <p class="trap" aria-hidden="true"><label>website<input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <div class="actions left"><button class="btn primary" type="submit">送信</button></div>
     <p class="status" role="status"></p>
+    <p class="sub">入力内容は返信とお問い合わせ対応にのみ使います。 <a href="/ja/privacy/">プライバシーポリシー</a></p>
   </form>
-  <p class="addr"><a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a> <button class="btn" type="button" data-go="addr">アドレスをコピー</button></p>
+  <p class="addr"><a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a></p>
 </article>
 
 </main>

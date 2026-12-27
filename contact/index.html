@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>문의 · STUDIO KKIHO</title>
-<meta name="description" content="적은 내용을 메일 창에 옮겨 드립니다. 보내기는 메일 창에서 눌러 주세요.">
+<meta name="description" content="보내 주신 글은 STUDIO KKIHO 메일함으로 바로 갑니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="문의 · STUDIO KKIHO">
-<meta property="og:description" content="적은 내용을 메일 창에 옮겨 드립니다. 보내기는 메일 창에서 눌러 주세요.">
+<meta property="og:description" content="보내 주신 글은 STUDIO KKIHO 메일함으로 바로 갑니다.">
 <meta property="og:image" content="https://studiokkiho.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBF7F2">
@@ -20,10 +20,10 @@
 <link rel="alternate" hreflang="fr" href="https://studiokkiho.com/fr/contact/">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=4ec37d65">
+<link rel="stylesheet" href="/style.css?v=7b5776bb">
 <script>document.documentElement.className='js'</script>
-<script src="/fx.js?v=34321c05" defer></script>
-<script src="/contact.js?v=aab3f3c4" defer></script>
+<script src="/fx.js?v=fa598d52" defer></script>
+<script src="/contact.js?v=5d671d93" defer></script>
 </head>
 <body class="p-contact">
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -36,19 +36,18 @@
 
 <article class="wrap doc contact">
   <h1>문의</h1>
-  <p>적은 내용을 메일 창에 옮겨 드립니다. 보내기는 메일 창에서 눌러 주세요.</p>
-  <form id="ask" data-to="studiokkiho@gmail.com" data-long="글이 길어 본문을 복사해 뒀습니다. 메일 창에 붙여 넣어 주세요." data-done="복사했습니다." data-fail="복사하지 못했습니다. 직접 선택해 복사해 주세요.">
+  <p>보내 주신 글은 STUDIO KKIHO 메일함으로 바로 갑니다.</p>
+  <form id="ask" data-api="/api/contact" data-sending="보내는 중입니다." data-sent="보냈습니다. 고맙습니다." data-fail="보내지 못했습니다. 잠시 뒤 다시 누르시거나 아래 주소로 보내 주세요.">
     <label>종류<select name="type"><option>취재 · 방송</option><option>버그 제보</option><option>의견 · 응원</option><option>그 밖의 문의</option></select></label>
     <label>이름 (선택)<input name="who" autocomplete="name" maxlength="60"></label>
-    <label>내용<textarea name="body" rows="8" required></textarea></label>
-    <div class="actions left">
-      <button class="btn primary" type="submit" data-go="app">메일 앱에서 열기</button>
-      <button class="btn" type="submit" data-go="gmail">Gmail에서 열기</button>
-      <button class="btn" type="button" data-go="copy">내용 복사</button>
-    </div>
+    <label>답장 받을 메일<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+    <label>내용<textarea name="body" rows="8" maxlength="5000" required></textarea></label>
+    <p class="trap" aria-hidden="true"><label>website<input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <div class="actions left"><button class="btn primary" type="submit">보내기</button></div>
     <p class="status" role="status"></p>
+    <p class="sub">입력한 내용은 답장과 문의 처리에만 씁니다. <a href="/privacy/">개인정보처리방침</a></p>
   </form>
-  <p class="addr"><a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a> <button class="btn" type="button" data-go="addr">주소 복사</button></p>
+  <p class="addr"><a href="mailto:studiokkiho@gmail.com">studiokkiho@gmail.com</a></p>
 </article>
 
 </main>

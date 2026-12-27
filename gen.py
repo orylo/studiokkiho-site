@@ -285,18 +285,17 @@ def build(code):
 <article class="wrap doc contact">
   <h1>{t['c_h']}</h1>
   <p>{t['c_lead']}</p>
-  <form id="ask" data-to="{MAIL}" data-long="{t['c_long']}" data-done="{t['c_done']}" data-fail="{t['c_fail']}">
+  <form id="ask" data-api="/api/contact" data-sending="{t['c_sending']}" data-sent="{t['c_sent']}" data-fail="{t['c_fail']}">
     <label>{t['c_type']}<select name="type">{types}</select></label>
     <label>{t['c_name']}<input name="who" autocomplete="name" maxlength="60"></label>
-    <label>{t['c_body']}<textarea name="body" rows="8" required></textarea></label>
-    <div class="actions left">
-      <button class="btn primary" type="submit" data-go="app">{t['c_app']}</button>
-      <button class="btn" type="submit" data-go="gmail">{t['c_gmail']}</button>
-      <button class="btn" type="button" data-go="copy">{t['c_copy']}</button>
-    </div>
+    <label>{t['c_mail']}<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+    <label>{t['c_body']}<textarea name="body" rows="8" maxlength="5000" required></textarea></label>
+    <p class="trap" aria-hidden="true"><label>website<input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <div class="actions left"><button class="btn primary" type="submit">{t['c_send']}</button></div>
     <p class="status" role="status"></p>
+    <p class="sub">{t['c_note']} <a href="{base}privacy/">{t['privacy']}</a></p>
   </form>
-  <p class="addr"><a href="mailto:{MAIL}">{MAIL}</a> <button class="btn" type="button" data-go="addr">{t['c_addr']}</button></p>
+  <p class="addr"><a href="mailto:{MAIL}">{MAIL}</a></p>
 </article>
 ''', current='contact', head='\n<script src="' + asset('contact.js') + '" defer></script>')
 
