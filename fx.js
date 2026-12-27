@@ -34,24 +34,42 @@
   var cast = document.querySelector('.cast');
   if (!cast) return;
   var panels = cast.querySelectorAll('.panel'), tabs = cast.querySelectorAll('[role=tab]'), now = 0;
+  var timer = null, inView = false, held = false;
   function show(i) {
     now = (i + panels.length) % panels.length;
     panels.forEach(function (p, n) { p.classList.toggle('on', n === now); p.setAttribute('aria-hidden', n !== now); });
     tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === now); t.tabIndex = n === now ? 0 : -1; });
+    wait();
   }
+  // 5초마다 다음 사람. 안 보일 때, 얼굴 줄에 마우스나 키보드가 머물 때, 손가락으로 만질 때는 쉰다
+  function wait() {
+    clearTimeout(timer);
+    if (!inView || held || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    timer = setTimeout(function () {
+      if (cast.querySelector(':focus-visible')) return wait();
+      show(now + 1);
+    }, 5000);
+  }
+  function hold(v) { held = v; wait(); }
   tabs.forEach(function (t, n) {
     t.addEventListener('click', function () { show(n); });
+    t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold(true); });
+    t.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold(false); });
     t.addEventListener('keydown', function (e) {
       var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (d) { e.preventDefault(); show(now + d); tabs[now].focus(); }
     });
   });
   var x = null, box = cast.querySelector('.panels');
-  box.addEventListener('touchstart', function (e) { x = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchstart', function (e) { x = e.touches[0].clientX; hold(true); }, { passive: true });
+  box.addEventListener('touchcancel', function () { x = null; hold(false); }, { passive: true });
   box.addEventListener('touchend', function (e) {
+    hold(false);
     if (x === null) return;
     var d = e.changedTouches[0].clientX - x; x = null;
     if (Math.abs(d) > 48) show(now + (d < 0 ? 1 : -1));
   }, { passive: true });
   show(0);
+  new IntersectionObserver(function (list) { inView = list[0].isIntersecting; wait(); }, { threshold: 0.3 }).observe(box);
+  document.addEventListener('visibilitychange', wait);
 })();
