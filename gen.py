@@ -116,7 +116,7 @@ def build(code):
     t = S[code]
     base = '/' + t['path']
     game = t['title']
-    faces = ''.join(f'<li class="{c}"><img src="/img/face-{c}.webp" width="168" height="168" alt="{n}" loading="lazy"></li>'
+    faces = ''.join(f'<li class="{c}"><img src="{asset(f"img/face-{c}.webp")}" width="168" height="168" alt="{n}" loading="lazy"></li>'
                     for c, (n, r, q) in zip(CHARS, t['cast']))
     page(code, '', t['home_title'], t['home_desc'].format(game=game), f'''
 <section class="hero">
@@ -153,13 +153,13 @@ def build(code):
           <p class="quote">{q}</p>
         </div>
         <img class="snap s1" src="/img/wall/{c}-1.webp" width="400" height="600" alt="" loading="lazy">
-        <img class="body" src="/img/full-{c}.webp" width="800" height="1200" alt="{n}" loading="lazy">
+        <img class="body" src="{asset(f"img/full-{c}.webp")}" width="800" height="1200" alt="{n}" loading="lazy">
         <img class="snap s2" src="/img/wall/{c}-2.webp" width="400" height="600" alt="" loading="lazy">
       </div>
     </article>''' for c, (n, r, q) in zip(CHARS, t['cast']))
     tabs = ''.join(
         f'<button type="button" role="tab" class="{c}" aria-controls="c-{c}" aria-label="{n}">'
-        f'<img src="/img/face-{c}.webp" width="168" height="168" alt="" loading="lazy"></button>'
+        f'<img src="{asset(f"img/face-{c}.webp")}" width="168" height="168" alt="" loading="lazy"></button>'
         for c, (n, r, q) in zip(CHARS, t['cast']))
     (h1, p1), (h2, p2), (h3, p3) = t['feats']
     steam = f'{STEAM}?l={t["steam"]}'

@@ -129,10 +129,10 @@ a.btn.primary:hover{background:#9F2F56;border-color:#9F2F56}
 .js .panel.on{visibility:visible;opacity:1;transition:opacity .8s var(--ease)}
 .tabs{display:none}
 .js .tabs{display:flex;position:absolute;left:50%;bottom:32px;transform:translateX(-50%);z-index:3;gap:var(--s-16)}
-.tabs button{width:56px;height:56px;border-radius:var(--r-full);overflow:hidden;border:0;background:#FFF;cursor:url(/img/cursor-hand.png) 12 0,pointer;opacity:.8;transition:opacity .3s var(--ease)}
-.tabs button[aria-selected=true]{opacity:1;outline:1px solid var(--ink);outline-offset:4px}
-.tabs button:hover{opacity:1}
-.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:4px;opacity:1}
+.tabs button{width:56px;height:56px;border-radius:var(--r-full);overflow:hidden;border:0;background:#FFF;cursor:url(/img/cursor-hand.png) 12 0,pointer;transition:transform .3s var(--ease)}
+.tabs button[aria-selected=true]{outline:1px solid var(--ink);outline-offset:4px}
+.tabs button:hover{transform:translateY(-4px)}
+.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
 .night{padding:var(--s-128) 0 0;text-align:center}
 .video{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
