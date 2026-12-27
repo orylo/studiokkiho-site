@@ -81,7 +81,6 @@ def page(code, sub, title, desc, body, current='', head=''):
 <footer id="contact"><div class="wrap">
   <img class="koogi" src="/img/koogi-sit.webp" width="341" height="360" alt="" loading="lazy">
   {KK}
-  <p class="line">{t['studio_line']}</p>
   <ul class="follow">{''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SNS)}</ul>
   <a class="mail" href="mailto:{MAIL}" aria-label="{t['contact']} {MAIL}">{MAIL}</a>
   <p class="legal">© 2026 STUDIO KKIHO<span></span><a href="{base}privacy/">{t['privacy']}</a></p>
