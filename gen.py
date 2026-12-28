@@ -36,6 +36,19 @@ def shot(code, t, key, cls='shot'):
     return f'<img class="{cls}{extra}" src="/img/scr/{code}-{key}.webp" width="{w}" height="{h}" alt="{t["shot_alt"][key]}" loading="lazy">'
 
 
+NEWS = [  # 새 기사는 위에 더한다: (매체, 제목, 주소, 그림)
+    ('게임메카', "BL 연애 시뮬레이션 신작 '전공은 연애' 펀딩 예고", 'https://www.gamemeca.com/view.php?gid=1786474', 'news-title'),
+    ('게임포커스', "1인 개발사 STUDIO KKIHO '전공은 연애: Who\'s the TOP?' 텀블벅 펀딩 31일부터 진행", 'https://gamefocus.co.kr/detail.php?number=181593', 'news-key'),
+    ('루리웹', "STUDIO KKIHO, BL 육성 게임 ‘전공은 연애’ 12월 31일 텀블벅 펀딩 시작", 'https://bbs.ruliweb.com/news/read/233901', 'news-group'),
+]
+
+
+def news(t, code):
+    tag = '' if code == 'ko' else f' · {t["news_ko"]}'
+    return ''.join(f'<li><a href="{u}" target="_blank" rel="noopener"><img src="/img/{i}.webp" width="720" height="405" alt="" loading="lazy">'
+                   f'<span class="outlet">{o}{tag}</span><span class="headline" lang="ko">{h}</span></a></li>' for o, h, u, i in NEWS)
+
+
 def out(url, label, cls=''):
     return f'<a class="btn {cls}" href="{url}" rel="noopener">{label}</a>'
 
@@ -250,31 +263,51 @@ def build(code):
     page(code, 'press/', t['press_title'], t['press_desc'].format(game=game), f'''
 <div class="wrap banner"><img src="/img/campus.webp" width="1440" height="540" alt=""></div>
 <article class="wrap doc press">
-  <h1>{t['press_h']}</h1>
-  <p>{t['press_lead']}</p>
-  <div class="actions left">{out(PRESSKIT, t['press_dl'], 'primary')}{out(base + 'contact/?type=0', t['press_ask'])}</div>
-  <p class="sub">{t['press_drive']}</p>
+  <header class="phead">
+    <h1>{t['press_h']}</h1>
+    <p>{t['press_lead']}</p>
+    <div class="actions">{out(PRESSKIT, t['press_dl'], 'primary')}{out(base + 'contact/?type=0', t['press_ask'])}</div>
+    <p class="sub">{t['press_drive']}</p>
+  </header>
 
-  <h2>{t['inside_h']}</h2>
-  <ul class="inside">{''.join(f'<li>{x}</li>' for x in t['inside'])}</ul>
+  <section class="psec">
+    <h2>{t['intro_h']}</h2>
+    <div>
+      <h3>{t['one_h']}</h3>
+      <p class="big">{t['one']}</p>
+      <h3>{t['short_h']}</h3>
+      <p>{t['short']}</p>
+    </div>
+  </section>
 
-  <h2>{t['facts_h']}</h2>
-  {dl(t['facts'])}
+  <section class="psec">
+    <h2>{t['facts_h']}</h2>
+    <div>{dl(t['facts'])}</div>
+  </section>
 
-  <h2>{t['one_h']}</h2>
-  <p>{t['one']}</p>
-  <h2>{t['short_h']}</h2>
-  <p>{t['short']}</p>
+  <section class="psec">
+    <h2>{t['kit_h']}</h2>
+    <div>
+      <h3>{t['inside_h']}</h3>
+      <ul class="inside">{''.join(f'<li>{x}</li>' for x in t['inside'])}</ul>
+      <h3>{t['thumbs_h']}</h3>
+      <div class="thumbs">
+        <img src="/img/group-square.webp" width="1024" height="1024" alt="{t['group_alt']}" loading="lazy">
+        <img src="/img/logo-{code}.png" width="{LOGO_SIZE[code][0]}" height="{LOGO_SIZE[code][1]}" alt="{game}" loading="lazy">
+      </div>
+      <p><a class="get" href="/img/studio-kkiho.svg" download>{t['logo_dl']}</a></p>
+    </div>
+  </section>
 
-  <h2>{t['thumbs_h']}</h2>
-  <div class="thumbs">
-    <img src="/img/group-square.webp" width="1024" height="1024" alt="{t['group_alt']}" loading="lazy">
-    <img src="/img/logo-{code}.png" width="{LOGO_SIZE[code][0]}" height="{LOGO_SIZE[code][1]}" alt="{game}" loading="lazy">
+  <section class="psec">
+    <h2>{t['news_h']}</h2>
+    <ul class="news">{news(t, code)}</ul>
+  </section>
+
+  <div class="pnote">
+    <h2>{t['note_h']}</h2>
+    <p>{t['adult']} {t['ai']} {t['dev_note']}</p>
   </div>
-  <p><a class="get" href="/img/studio-kkiho.svg" download>{t['logo_dl']}</a></p>
-
-  <h2>{t['note_h']}</h2>
-  <p>{t['adult']} {t['ai']} {t['dev_note']}</p>
 </article>
 ''', current='press')
 

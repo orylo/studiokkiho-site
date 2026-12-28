@@ -396,3 +396,34 @@ footer a{min-width:0}
 .addr{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-16)}
 .contact .trap{position:absolute;left:-10000px}
 .contact button.btn:disabled{opacity:.5;cursor:default}
+
+/* 프레스 보도 카드 */
+.news{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-24)}
+.news a{display:flex;flex-direction:column;gap:var(--s-8);text-decoration:none;color:inherit;min-height:44px}
+.news img{display:block;width:100%;height:auto;border-radius:var(--r-16)}
+.news .outlet{font-size:var(--f-14);opacity:.7}
+.news .headline{font-size:var(--f-16);line-height:var(--l-24)}
+.news a:hover .headline{text-decoration:underline}
+@media (max-width:839px){.news{grid-template-columns:1fr}}
+
+/* 프레스: 왼쪽 제목 · 오른쪽 내용 */
+.wrap.doc.press{max-width:1040px}
+.press .phead{text-align:center;padding-bottom:var(--s-64)}
+.press .phead h1{margin-bottom:var(--s-16)}
+.press .phead .actions{display:flex;flex-wrap:wrap;gap:var(--s-12);justify-content:center;margin:var(--s-32) 0 var(--s-16)}
+.press .phead .sub{margin:0 auto;font-size:var(--f-14);opacity:.7}
+.press .psec{display:grid;grid-template-columns:200px 1fr;gap:var(--s-32);padding:var(--s-56) 0;border-top:1px solid rgba(43,40,48,.14)}
+.press .psec>h2{margin:0;text-align:left;font-size:var(--f-20);line-height:var(--l-28)}
+.press .psec>*{min-width:0}
+.press .psec h3{font-size:var(--f-14);line-height:var(--l-24);opacity:.6;margin:var(--s-32) 0 var(--s-8)}
+.press .psec h3:first-child{margin-top:0}
+.press .psec p{margin:0 0 var(--s-8)}
+.press .psec p.big{font-family:var(--serif);font-size:var(--f-24);line-height:var(--l-40)}
+.press .psec dl{margin:0}
+.press .pnote{border-top:1px solid rgba(43,40,48,.14);padding-top:var(--s-32);opacity:.65}
+.press .pnote h2{text-align:left;font-size:var(--f-14);line-height:var(--l-24);margin:0 0 var(--s-8)}
+.press .pnote p{font-size:var(--f-14);line-height:var(--l-24);margin:0;text-align:left}
+@media (max-width:839px){
+  .press .phead{padding-bottom:var(--s-40)}
+  .press .psec{grid-template-columns:1fr;gap:var(--s-24);padding:var(--s-40) 0}
+}
