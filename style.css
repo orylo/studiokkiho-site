@@ -427,3 +427,7 @@ footer a{min-width:0}
   .press .phead{padding-bottom:var(--s-40)}
   .press .psec{grid-template-columns:1fr;gap:var(--s-24);padding:var(--s-40) 0}
 }
+.news.folded{overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 160px),transparent);mask-image:linear-gradient(#000 calc(100% - 160px),transparent)}
+.news li[hidden],.morenews[hidden]{display:none}
+.press .psec p.morenews{text-align:center;margin:var(--s-16) 0 0}
+.morenews button{background:none;cursor:pointer;font-family:inherit;color:inherit;min-height:44px}

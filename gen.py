@@ -303,7 +303,10 @@ def build(code):
 
   <section class="psec">
     <h2>{t['news_h']}</h2>
-    <ul class="news">{news(t, code)}</ul>
+    <div>
+      <ul class="news">{news(t, code)}</ul>
+      <p class="morenews" hidden><button type="button" class="btn">{t['news_more']}</button></p>
+    </div>
   </section>
 
   <div class="pnote">

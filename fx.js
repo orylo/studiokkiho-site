@@ -73,3 +73,24 @@
   new IntersectionObserver(function (list) { inView = list[0].isIntersecting; wait(); }, { threshold: 0.3 }).observe(box);
   document.addEventListener('visibilitychange', wait);
 })();
+
+// 보도 카드: PC 6장 · 휴대폰 3장까지 보이고, 그 다음 줄은 윗부분만 흐리게 보인다
+(function () {
+  var list = document.querySelector('.news'), more = document.querySelector('.morenews');
+  if (!list || !more) return;
+  var items = Array.from(list.children), open = false, narrow = matchMedia('(max-width:839px)');
+  function fold() {
+    var max = narrow.matches ? 3 : 6, next = narrow.matches ? 4 : 9, folded = !open && items.length > max;
+    list.classList.toggle('folded', folded);
+    more.hidden = !folded;
+    items.forEach(function (li, i) { li.hidden = folded && i >= next; li.inert = folded && i >= max; });
+    list.style.maxHeight = folded ? (items[max].offsetTop - items[0].offsetTop + 120) + 'px' : '';
+  }
+  more.querySelector('button').addEventListener('click', function () {
+    open = true; fold();
+    items[narrow.matches ? 3 : 6].querySelector('a').focus({ preventScroll: true });
+  });
+  narrow.addEventListener('change', fold);
+  addEventListener('resize', fold);
+  fold();
+})();
