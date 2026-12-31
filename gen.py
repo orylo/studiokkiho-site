@@ -37,6 +37,7 @@ def shot(code, t, key, cls='shot'):
 
 
 NEWS = [  # 새 기사는 위에 더한다: (매체, 제목, 주소, 그림, 날짜)
+    ('덕후브', "연애 상대 6명에 엔딩 56종! '전공은 연애' 펀딩 시작 1시간 만에 텀블벅 인기 3위", 'https://www.duckhub.co.kr/news/articleView.html?idxno=3337', 'news-walk', '2026.12.31'),
     ('덕후브', "연애도 육성도 정해진 공식은 없다! BL 육성 게임 '전공은 연애' 31일 텀블벅 펀딩", 'https://www.duckhub.co.kr/news/articleView.html?idxno=3229', 'news-logo', '2026.12.28'),
     ('위키트리', "‘전공은 연애’, 1인 개발 게임이 엔딩 56종 들고 12월 31일 텀블벅서 먼저 만난다", 'https://www.wikitree.co.kr/articles/1187088', 'news-koogi', '2026.12.28'),
     ('게임메카', "BL 연애 시뮬레이션 신작 '전공은 연애' 펀딩 예고", 'https://www.gamemeca.com/view.php?gid=1786474', 'news-title', '2026.12.28'),
