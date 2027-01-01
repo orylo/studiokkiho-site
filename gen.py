@@ -1,6 +1,9 @@
 # 페이지 틀. 글은 strings.py, 모양은 style.css. 고친 뒤: python3 gen.py (페이지와 글꼴을 다시 만든다)
+import html
+import json
 import os
 import subprocess
+from PIL import Image
 from strings import S
 
 MAIL = 'studiokkiho@gmail.com'
@@ -56,6 +59,25 @@ def out(url, label, cls=''):
     return f'<a class="btn {cls}" href="{url}" rel="noopener">{label}</a>'
 
 
+SITE = 'https://studiokkiho.com'
+OG_SIZE = Image.open('img/og.jpg').size
+OG_LOCALE = {'ko': 'ko_KR', 'en': 'en_US', 'ja': 'ja_JP', 'zh-hans': 'zh_CN', 'zh-hant': 'zh_TW', 'es': 'es_ES', 'fr': 'fr_FR'}
+
+
+# 검색엔진용 구조화 데이터. 확정된 사실만 넣는다(평점 · 후기 · 값 · 출시일 · 등급은 넣지 않음)
+def jsonld(code, sub, url, desc):
+    t = S[code]
+    studio = {'@type': 'Organization', 'name': 'STUDIO KKIHO', 'url': SITE + '/', 'sameAs': [u for n, u in SNS]}
+    if sub == '':
+        return {'@context': 'https://schema.org', **studio}
+    if sub != 'major-in-love/':
+        return None
+    return {'@context': 'https://schema.org', '@type': 'VideoGame', 'name': t['title'], 'description': desc, 'url': url,
+            'image': SITE + '/img/og.jpg', 'inLanguage': [v['html'] for v in S.values()], 'gamePlatform': 'PC',
+            'genre': ['BL', 'Dating sim', 'Raising sim'], 'author': studio, 'publisher': studio,
+            'sameAs': [TUMBLBUG, STEAM]}
+
+
 def page(code, sub, title, desc, body, current='', head=''):
     t = S[code]
     base = '/' + t['path']
@@ -63,19 +85,31 @@ def page(code, sub, title, desc, body, current='', head=''):
         mark = ' aria-current="page"' if key == current else ''
         return f'<a href="{href}"{mark}>{name}</a>'
     alt = ''.join(f'\n<link rel="alternate" hreflang="{v["html"]}" href="https://studiokkiho.com/{v["path"]}{sub}">' for v in S.values())
+    alt += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}/{S["en"]["path"]}{sub}">'
+    url = f'{SITE}/{t["path"]}{sub}'
+    ld = jsonld(code, sub, url, desc)
+    if ld:
+        head += '\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>'
     cur = ' aria-current="true"'
     langs = ''.join(f'<li><a href="/{v["path"]}{sub}" lang="{v["html"]}"{cur if c == code else ""}>{v["label"]}</a></li>' for c, v in S.items())
-    html = f'''<!DOCTYPE html>
+    doc = f'''<!DOCTYPE html>
 <html lang="{t['html']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<meta name="description" content="{desc}">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="https://studiokkiho.com/img/og.jpg">
+<meta property="og:image:width" content="{OG_SIZE[0]}">
+<meta property="og:image:height" content="{OG_SIZE[1]}">
+<meta property="og:image:alt" content="{html.escape(t['group_alt'])}">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="STUDIO KKIHO">
+<meta property="og:locale" content="{OG_LOCALE[code]}">
+<link rel="canonical" href="{url}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBF7F2">{alt}
 <link rel="icon" type="image/png" href="/img/favicon.png">
@@ -107,7 +141,7 @@ def page(code, sub, title, desc, body, current='', head=''):
     path = t['path'] + sub + 'index.html'
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     with open(path, 'w') as f:
-        f.write(html)
+        f.write(doc)
     PAGES.append((code, path))
 
 
@@ -147,7 +181,7 @@ def build(code):
 <section class="wrap block made">
   <h2 data-up>{t['made']}</h2>
   <a class="feature-game" href="{base}major-in-love/" data-up>
-    <span class="art-box"><img src="/img/group-square.webp" width="1024" height="1024" alt="" loading="lazy"></span>
+    <span class="art-box"><img src="/img/group-square.webp" width="1024" height="1024" alt="{html.escape(t['group_alt'])}" loading="lazy"></span>
     <span class="info">
       {logo(code, t)}
       <span class="desc">{t['genre_line']}</span>
@@ -351,7 +385,6 @@ def build(code):
 ''')
 
 
-from PIL import Image
 for code in S:
     LOGO_SIZE[code] = Image.open(f'img/logo-{code}.png').size
     build(code)
@@ -380,6 +413,18 @@ with open('404.html', 'w') as f:
 </body>
 </html>
 ''')
+
+# sitemap.xml · robots.txt (404는 뺀다)
+subs = [p[len(S['ko']['path']):-len('index.html')] for c, p in PAGES if c == 'ko']
+urls = []
+for sub in subs:
+    links = ''.join(f'<xhtml:link rel="alternate" hreflang="{v["html"]}" href="{SITE}/{v["path"]}{sub}"/>' for v in S.values())
+    links += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{S["en"]["path"]}{sub}"/>'
+    urls += [f'<url><loc>{SITE}/{v["path"]}{sub}</loc>{links}</url>' for v in S.values()]
+with open('sitemap.xml', 'w') as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')
+with open('robots.txt', 'w') as f:
+    f.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 
 # 글꼴: 한국어 · 영어 · 스페인어 · 프랑스어 페이지의 글자만 잘라 담는다(일본어 · 중국어는 기기 글꼴)
 text = ''.join(open(p).read() for c, p in PAGES if c in ('ko', 'en', 'es', 'fr')) + open('404.html').read()
