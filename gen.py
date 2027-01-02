@@ -213,7 +213,7 @@ def build(code):
     (h1, p1), (h2, p2), (h3, p3) = t['feats']
     steam = f'{STEAM}?l={t["steam"]}'
     cta = out(TUMBLBUG, t['tumblbug'], 'primary') + out(steam, t['steam_btn'])
-    page(code, 'major-in-love/', f'{game} · STUDIO KKIHO', t['genre_line'], f'''
+    page(code, 'major-in-love/', f"{game} · {t['seo_tag']}", t['seo_desc'], f'''
 <section class="hero">
   {wall()}
   <div class="wrap">
